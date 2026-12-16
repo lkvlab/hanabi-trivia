@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trivia Hanabi</title>
+<meta name="claude:search" content="Demo web app mini game trắc nghiệm trên điện thoại cho sự kiện ra mắt bộ sưu tập bình Hanabi của Inochi. Người chơi nhập số điện thoại, trả lời 5 câu hỏi, rồi nhận màn hình chúc mừng có mã xác nhận để quay vòng quay quà tại booth. Giao diện hồng pastel với cờ dây, pháo hoa và hoa giấy, kèm trang nhân viên xem danh sách người chơi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#e8284e;--red2:#c9153a;--blue:#39a6e6;--blue2:#1f7fc4;--pink:#ffd9e6;--pink2:#ffb8cf;--ink:#5a1630;--navy:#1b3f7a;--bg:#fde8f0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:linear-gradient(180deg,#ffeef5,#fbd3e2);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+.display{font-family:"Baloo 2",system-ui,sans-serif;line-height:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{position:relative;max-width:460px;min-height:100dvh;margin:0 auto;background:radial-gradient(120% 60% at 50% 0%,#fff7fb 0%,#ffe3ee 55%,#fcd0e1 100%);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 60px rgba(201,21,58,.12)}
+header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:12px 16px 0}
+.icon{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--navy);cursor:pointer;border-radius:12px}
+.icon:focus-visible{outline:3px solid var(--blue)}
+.logo{font:700 22px/1 "Baloo 2",system-ui,sans-serif;color:var(--navy);border:2.5px solid var(--navy);border-radius:999px;padding:4px 14px 2px;background:#fff;letter-spacing:.5px}
+.bunting{position:absolute;top:56px;left:0;right:0;height:40px;z-index:1;pointer-events:none}
+.deco{position:absolute;pointer-events:none;z-index:1}
+.spark{animation:pop 2.6s ease-in-out infinite}
+@keyframes pop{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.08);opacity:1}}
+main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding:0 20px 24px}
+.screen{display:none;flex:1;flex-direction:column;align-items:center;text-align:center;animation:in .45s ease}
+.screen.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--red);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;box-shadow:0 2px 0 var(--pink2)}
+.chip b{background:var(--red);color:#fff;border-radius:6px;padding:1px 6px;font-size:11px}
+.title{margin:14px 0 6px;font-weight:800;font-size:clamp(38px,11vw,50px);text-transform:uppercase}
+.title span{display:block;-webkit-text-stroke:7px #fff;paint-order:stroke fill;filter:drop-shadow(0 3px 0 rgba(201,21,58,.25))}
+.t1{color:var(--red)}.t2{color:var(--blue);text-shadow:0 -2px 0 #8ed6fb}
+.ribbon{display:inline-block;background:linear-gradient(180deg,#ffc9db,#ff9fbf);color:var(--red2);font-weight:700;padding:6px 18px;border-radius:999px;box-shadow:0 3px 0 #f07aa0;font-size:15px}
+.lead{margin:10px auto 0;max-width:30ch;font-weight:500;color:var(--ink)}
+.hero{width:108%;max-width:none;margin:8px -4% 0;aspect-ratio:780/345;object-fit:cover;-webkit-mask:radial-gradient(70% 80% at 50% 55%,#000 62%,transparent 100%);mask:radial-gradient(70% 80% at 50% 55%,#000 62%,transparent 100%)}
+.hero.sm{width:80%;margin:4px auto 0}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;min-height:56px;margin-top:auto;border:0;border-radius:999px;background:linear-gradient(180deg,#ff4d70,var(--red2));color:#fff;font:800 21px/1 "Baloo 2",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.3px;box-shadow:0 5px 0 #9e0f2e,0 10px 24px rgba(201,21,58,.35);cursor:pointer;transition:transform .1s,box-shadow .1s,opacity .2s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9e0f2e}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn.busy{opacity:.7;pointer-events:none}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn i{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-style:normal;font-size:16px}
+.ghost{background:#fff;color:var(--red);box-shadow:0 4px 0 var(--pink2);font-size:17px;min-height:48px;margin-top:12px}
+.ghost:active{box-shadow:0 1px 0 var(--pink2)}
+.note{font-size:12px;color:#a2557a;margin-top:12px}
+</style>
+
+<div class="app" id="app">
+  <header>
+    <button class="icon" id="home" aria-label="Về trang đầu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></button>
+    <div class="logo">inochi</div>
+    <button class="icon" id="menu" aria-label="Trang nhân viên"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </header>
+
+  <svg class="bunting" viewBox="0 0 460 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 4 Q115 22 230 4 Q345 22 460 4" fill="none" stroke="#f3a3c0" stroke-width="1.5"/>
+    <g id="flags"></g>
+  </svg>
+  <svg class="deco spark" style="top:150px;right:14px" width="54" height="54" viewBox="-30 -30 60 60" aria-hidden="true"><g stroke="#ff8fb3" stroke-width="3" stroke-linecap="round" id="fw1"></g></svg>
+  <svg class="deco spark" style="top:300px;left:10px;animation-delay:1.2s" width="44" height="44" viewBox="-30 -30 60 60" aria-hidden="true"><g stroke="#8fd0f6" stroke-width="3" stroke-linecap="round" id="fw2"></g></svg>
+  <svg class="deco" style="top:250px;right:-14px" width="58" height="58" viewBox="0 0 40 40" aria-hidden="true"><defs><pattern id="ar" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ff7a9c"/><rect width="4" height="4" fill="#e8284e"/><rect x="4" y="4" width="4" height="4" fill="#e8284e"/></pattern></defs><circle cx="20" cy="20" r="19" fill="url(#ar)"/></svg>
+
+  <main>
+
+<!-- 1. Landing -->
+<section class="screen on" id="s-start">
+  <div style="margin-top:44px" class="chip"><b>12.12</b> AEON MALL TÂN PHÚ</div>
+  <h1 class="title display"><span class="t1">Giải đố cùng</span><span class="t2">Hanabi</span></h1>
+  <div class="ribbon">Trả lời đúng 5 câu – quay quà liền tay</div>
+  <p class="lead">Tham gia ngay để nhận lượt quay vòng quay may mắn tại booth Hanabi.</p>
+  <img class="hero" src="hero.webp" alt="Bộ ba bình Hanabi trên bục quà">
+  <button class="btn" data-go="phone">Tham gia ngay <i>➜</i></button>
+</section>
+
+<style>
+.card{width:100%;background:rgba(255,255,255,.88);border-radius:24px;padding:20px 18px;box-shadow:0 4px 0 var(--pink2),0 14px 30px rgba(201,21,58,.1);text-align:left}
+.card h2{margin:0 0 4px;font:800 24px/1.1 "Baloo 2",system-ui,sans-serif;color:var(--red)}
+.card p{margin:0 0 14px;font-size:14px;color:#8a4363}
+label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.field{display:flex;align-items:center;border:2px solid var(--pink2);border-radius:16px;background:#fff;overflow:hidden;transition:border-color .2s}
+.field:focus-within{border-color:var(--red)}
+.field.err{border-color:#d32f2f;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.cc{padding:0 12px;font-weight:700;color:var(--navy);border-right:2px solid var(--pink);align-self:stretch;display:grid;place-items:center}
+.field input{flex:1;border:0;outline:0;padding:14px 12px;font-size:20px;font-weight:600;letter-spacing:1px;color:var(--ink);background:none}
+.msg{min-height:20px;font-size:13px;color:#d32f2f;margin-top:6px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#7a3a57;cursor:pointer;margin-top:4px}
+.chk input{width:22px;height:22px;accent-color:var(--red);flex:none;margin:0}
+</style>
+
+<!-- 2. Phone -->
+<section class="screen" id="s-phone">
+  <div style="margin-top:44px" class="chip">Bước 1/2 · Đăng ký</div>
+  <h1 class="title display" style="font-size:clamp(34px,10vw,44px)"><span class="t1">Trivia</span><span class="t2">Hanabi</span></h1>
+  <form class="card" id="phoneForm" novalidate>
+    <h2>Nhập số điện thoại</h2>
+    <p>Mỗi số điện thoại được chơi 1 lần. Số này dùng để xác nhận khi bạn nhận quà.</p>
+    <label class="lbl" for="phone">Số điện thoại</label>
+    <div class="field" id="phoneField"><span class="cc">+84</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="0912 345 678" maxlength="12"></div>
+    <div class="msg" id="phoneMsg" role="alert"></div>
+    <label class="chk"><input type="checkbox" id="agree"> <span>Tôi đồng ý để Inochi lưu số điện thoại cho chương trình và gửi thông tin ưu đãi.</span></label>
+  </form>
+  <img class="hero sm" src="hero.webp" alt="">
+  <button class="btn" id="phoneBtn" form="phoneForm" type="submit" disabled>Bắt đầu chơi <i>➜</i></button>
+</section>
+
+<style>
+.qhead{display:flex;gap:6px;justify-content:center;margin-top:44px}
+.dot{width:26px;height:8px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--pink2);transition:background .3s}
+.dot.done{background:var(--red);box-shadow:none}
+.dot.cur{background:var(--blue);box-shadow:none}
+.qno{margin-top:10px}
+.qtitle{margin:8px 0 0;font-size:clamp(32px,9vw,40px)}
+.badge{display:inline-block;margin-top:-4px;background:linear-gradient(180deg,#ffc0d4,#ff8db0);color:#fff;font:800 18px/1 "Baloo 2",system-ui,sans-serif;padding:7px 20px 5px;border-radius:8px;box-shadow:0 3px 0 #e6648e;-webkit-text-stroke:0}
+.qbox{width:100%;margin-top:14px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 4px 0 var(--pink2);font-weight:700;font-size:19px;line-height:1.35;color:var(--red2)}
+.opts{width:100%;display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:10px;min-height:54px;width:100%;text-align:left;border:2px solid #fff;border-radius:999px;background:rgba(255,255,255,.9);color:var(--red2);font-weight:600;font-size:16px;padding:8px 14px 8px 18px;cursor:pointer;box-shadow:0 3px 0 var(--pink2);transition:transform .1s,background .2s,color .2s}
+.opt:focus-visible{outline:3px solid var(--blue)}
+.opt b{font-weight:800}
+.opt span{flex:1}
+.opt .tick{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:15px;opacity:0}
+.opt.right{background:linear-gradient(180deg,#ff4d70,var(--red2));color:#fff;border-color:#ff99b2}
+.opt.right .tick{opacity:1;background:#fff;color:var(--red)}
+.opt.wrong{background:#ececf1;color:#8a8a99;box-shadow:0 3px 0 #d4d4dc;animation:shake .35s}
+.opt.wrong .tick{opacity:1;background:#8a8a99;color:#fff}
+.opt[disabled]{cursor:default}
+.fb{min-height:40px;margin-top:12px}
+.fb .ok{display:inline-block;background:#fff3c4;color:var(--red);font:800 20px/1 "Baloo 2",system-ui,sans-serif;padding:8px 18px 6px;border-radius:999px;font-style:italic;animation:in .3s}
+.fb .no{display:inline-block;color:#8a4363;font-weight:600;font-size:14px;animation:in .3s}
+</style>
+
+<!-- 3. Quiz -->
+<section class="screen" id="s-quiz">
+  <div class="qhead" id="dots"></div>
+  <div class="chip qno" id="qno">Câu 1/5</div>
+  <h1 class="title display qtitle"><span class="t1">Trivia</span><span class="t2">Hanabi</span></h1>
+  <div class="badge" id="qbadge">Câu 1</div>
+  <div class="qbox" id="qtext"></div>
+  <div class="opts" id="opts" role="group" aria-label="Các đáp án"></div>
+  <div class="fb" id="fb" aria-live="polite"></div>
+  <button class="btn" id="nextBtn" disabled>Câu tiếp theo <i>➜</i></button>
+  <div class="note">Câu 4 và 5 là câu hỏi mẫu, client gửi nội dung thật sau.</div>
+</section>
+
+<style>
+.done-chip{margin-top:44px;background:var(--red);color:#fff;box-shadow:0 3px 0 #9e0f2e}
+.pass{position:relative;width:100%;margin-top:16px;background:#fff;border-radius:22px;padding:18px 16px;border:3px dashed var(--pink2);box-shadow:0 6px 0 var(--pink2);overflow:hidden}
+.pass::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);background-size:250% 100%;animation:shine 2.4s linear infinite;pointer-events:none}
+@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+.pass h2{margin:0;font:800 22px/1.1 "Baloo 2",system-ui,sans-serif;color:var(--red);text-transform:uppercase}
+.pass .wheel{width:64px;height:64px;margin:6px auto 4px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.code{font:800 34px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:3px;color:var(--navy);margin-top:6px}
+.meta{display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:2px dashed var(--pink);font-size:13px;color:#8a4363;text-align:left}
+.meta b{display:block;color:var(--ink);font-size:15px}
+.live{display:inline-flex;align-items:center;gap:6px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#1fbf6a;animation:pop 1s infinite}
+.claimed{display:none;margin-top:12px;background:#e8f8ef;color:#137a43;font-weight:700;border-radius:14px;padding:10px}
+.pass.used .claimed{display:block}
+.pass.used{border-color:#9fdcb9;box-shadow:0 6px 0 #9fdcb9}
+.pass.used .wheel{animation:none;opacity:.4}
+.staffLink{margin-top:12px;background:none;border:0;color:#a2557a;text-decoration:underline;font-size:13px;cursor:pointer;min-height:44px}
+canvas#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+</style>
+
+<!-- 4. Congrats -->
+<section class="screen" id="s-win">
+  <div class="chip done-chip">✓ Hoàn thành 5/5</div>
+  <h1 class="title display"><span class="t1">Bạn hiểu</span><span class="t2">Hanabi!</span></h1>
+  <div class="ribbon">Hanabi chúc mừng bạn</div>
+  <div class="pass" id="pass">
+    <svg class="wheel" viewBox="-32 -32 64 64" aria-hidden="true" id="wheelSvg"></svg>
+    <h2>Mời bạn quay vòng quay</h2>
+    <div style="font-size:14px;color:#8a4363">Đưa màn hình này cho nhân viên tại booth</div>
+    <div class="code" id="code">HNB-0000</div>
+    <div class="meta">
+      <div>SĐT<b id="maskPhone">09•• ••• •••</b></div>
+      <div style="text-align:right"><span class="live">Đang hoạt động</span><b id="clock">--:--:--</b></div>
+    </div>
+    <div class="claimed">✓ Đã nhận quà lúc <span id="claimTime"></span></div>
+  </div>
+  <img class="hero sm" src="hero.webp" alt="">
+  <div style="font-weight:600;font-size:14px;margin-top:auto">Cảm ơn bạn đã tham gia trò chơi</div>
+  <button class="staffLink" id="staffBtn">Dành cho nhân viên: xác nhận đã quay</button>
+</section>
+
+<style>
+.search{display:flex;gap:8px}
+.search input{flex:1;border:2px solid var(--pink2);border-radius:14px;padding:12px;font-size:17px;font-weight:600;outline:0;text-transform:uppercase}
+.search input:focus{border-color:var(--red)}
+.search button{border:0;border-radius:14px;background:var(--navy);color:#fff;font-weight:700;padding:0 16px;min-height:48px;cursor:pointer}
+.res{width:100%;margin-top:14px}
+.pl{background:#fff;border-radius:18px;padding:16px;box-shadow:0 3px 0 var(--pink2);text-align:left}
+.pl .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pl .ph{font:800 24px/1 "Baloo 2",system-ui,sans-serif;color:var(--ink)}
+.pl dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 0;font-size:14px}
+.pl dt{color:#8a4363}.pl dd{margin:0;font-weight:600}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:#fff1c9;color:#8a5a00;white-space:nowrap}
+.tag.y{background:#e2f6ea;color:#137a43}.tag.g{background:#eee;color:#666}
+.mode{margin-top:auto;padding-top:16px;font-size:12px;color:#a2557a}
+</style>
+
+<!-- 5. Staff -->
+<section class="screen" id="s-staff">
+  <div style="margin-top:44px" class="chip">Dành cho nhân viên</div>
+  <h1 class="title display" style="font-size:38px"><span class="t1">Xác nhận</span><span class="t2">quà tặng</span></h1>
+  <form class="card" id="lookupForm" novalidate>
+    <label class="lbl" for="q">Mã HNB-xxxx hoặc số điện thoại khách</label>
+    <div class="search"><input id="q" autocomplete="off" placeholder="HNB-1234"><button type="submit" id="qBtn">Tra cứu</button></div>
+    <div class="msg" id="qMsg"></div>
+  </form>
+  <div class="res" id="sres"></div>
+  <div class="mode" id="modeNote"></div>
+</section>
+
+  </main>
+
+<style>
+.modal{position:absolute;inset:0;z-index:10;background:rgba(90,22,48,.45);display:none;align-items:center;justify-content:center;padding:24px}
+.modal.on{display:flex}
+.sheet{width:100%;max-width:340px;background:#fff;border-radius:24px;padding:22px 18px;text-align:center;animation:in .25s}
+.sheet h3{margin:0 0 6px;font:800 24px/1.1 "Baloo 2",system-ui,sans-serif;color:var(--red)}
+.sheet p{margin:0 0 12px;font-size:14px;color:#8a4363}
+.pin{width:100%;text-align:center;font-size:26px;letter-spacing:10px;border:2px solid var(--pink2);border-radius:14px;padding:10px;outline:0}
+.pin:focus{border-color:var(--red)}
+.row2{display:flex;gap:10px;margin-top:14px}
+.row2 .btn{font-size:17px;min-height:48px;margin-top:0}
+</style>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="sheet">
+      <h3 id="mTitle">Nhân viên xác nhận</h3>
+      <p id="mText"></p>
+      <select class="pin" id="gift" aria-label="Quà khách nhận" style="font-size:17px;letter-spacing:0;margin-bottom:10px"></select>
+      <input class="pin" id="pin" placeholder="PIN" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Mã PIN">
+      <div class="msg" id="pinMsg"></div>
+      <div class="row2">
+        <button class="btn ghost" id="mCancel">Huỷ</button>
+        <button class="btn" id="mOk">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+  <canvas id="confetti"></canvas>
+</div>
+
+<script>
+// ====== CẤU HÌNH ======
+// Dán link Web app của Apps Script vào đây (dạng https://script.google.com/macros/s/.../exec).
+// Để trống = chạy chế độ demo, dữ liệu lưu trên máy (PIN demo 1212).
+const API_URL = "https://script.google.com/macros/s/AKfycby1EtOpIAfmnVSWHt6eHMq7f_dZ4LPlSSHmnDLbj3Vu2sxia7D0vsjqdhdbLWDWgwPeJg/exec";
+// ======================
+{
+const QS=[
+  {q:"Tên gọi Hanabi mang ý nghĩa gì trong tiếng Nhật?",o:["Pháo hoa","Ánh bình minh","Bông tuyết"],a:0},
+  {q:"Bốn sắc màu nào tạo nên bộ sưu tập Hanabi?",o:["Đỏ rượu, tím, vàng đồng, đen","Đỏ kẹo, hồng đào, trắng sữa, xanh băng","Cam, xanh lá, trắng, tím"],a:1},
+  {q:"Bình Hanabi giữ nhiệt bao lâu?",o:["2 giờ","4 giờ","6 giờ"],a:2},
+  {q:"Bộ sưu tập Hanabi ra mắt tại đâu?",o:["AEON Mall Bình Tân","AEON Mall Tân Phú","Vincom Đồng Khởi"],a:1},
+  {q:"Sự kiện ra mắt Hanabi diễn ra vào ngày nào?",o:["11.11","12.12","24.12"],a:1}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const stamp=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`};
+const norm=v=>{let d=String(v||"").replace(/\D/g,"");if(d.startsWith("84"))d="0"+d.slice(2);return d};
+const valid=d=>/^0(3|5|7|8|9)\d{8}$/.test(d);
+const pretty=d=>String(d).replace(/^(\d{4})(\d{0,3})(\d{0,3}).*/,(m,a,b,c)=>[a,b,c].filter(Boolean).join(" "));
+const ERR={invalid_phone:"Số điện thoại chưa đúng.",not_registered:"Không tìm thấy số điện thoại.",not_found:"Không tìm thấy khách này.",wrong_pin:"Sai mã PIN.",already_claimed:"Mã này đã nhận quà rồi.",network:"Mất kết nối, vui lòng thử lại."};
+const errText=e=>ERR[e]||("Có lỗi: "+e);
+
+// ---------- Data layer: Google Sheet (API_URL) hoặc demo local ----------
+const remote=async(action,data)=>{
+  try{
+    const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,...data})});
+    return await r.json();
+  }catch(e){return {ok:false,error:"network"}}
+};
+const KEY="hanabi_demo_entries";let mem=[];
+const ld=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return mem}};
+const sv=d=>{mem=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+const st=p=>({...p,status:p.claimed_at?"claimed":p.code?"won":"playing"});
+const local={
+  register({phone}){const d=ld();let p=d.find(x=>x.phone===phone);if(!p){p={phone,registered_at:stamp()};d.push(p);sv(d)}return {ok:true,player:st(p)}},
+  complete({phone,wrong}){const d=ld(),p=d.find(x=>x.phone===phone);if(!p)return {ok:false,error:"not_registered"};if(!p.code){p.code="HNB-"+(1000+Math.floor(Math.random()*9000));p.completed_at=stamp();p.wrong=wrong;sv(d)}return {ok:true,player:st(p)}},
+  lookup({query}){const q=String(query).trim().toUpperCase(),d=ld();const p=d.find(x=>x.code===q.replace(/^HNB-?/,"HNB-"))||d.find(x=>x.phone===norm(q));return p?{ok:true,player:st(p)}:{ok:false,error:"not_found"}},
+  claim({code,pin,gift}){if(pin!=="1212")return {ok:false,error:"wrong_pin"};const d=ld(),p=d.find(x=>x.code===code);if(!p)return {ok:false,error:"not_found"};if(p.claimed_at)return {ok:false,error:"already_claimed",player:st(p)};Object.assign(p,{claimed_at:stamp(),claimed_by:"Staff demo",gift});sv(d);return {ok:true,player:st(p)}},
+  gifts(){return {ok:true,gifts:["Bình Hanabi","Ly Hanabi","Voucher 30%"]}}
+};
+const api=(action,data={})=>API_URL?remote(action,data):Promise.resolve(local[action](data));
+$("modeNote").textContent=API_URL?"Đang kết nối Google Sheet":"Chế độ demo: dữ liệu lưu trên máy này, PIN 1212";
+
+async function busy(btn,fn){btn.classList.add("busy");const t=btn.innerHTML;btn.innerHTML="Đang xử lý…";try{return await fn()}finally{btn.classList.remove("busy");btn.innerHTML=t}}
+
+// ---------- decor ----------
+const cols=["#ff8fb3","#b9a7f2","#8fd0f6","#ffc2d6","#ff6f95"];
+$("flags").innerHTML=Array.from({length:16},(_,i)=>{const x=i*29+6,y=4+Math.sin((i%8)/8*Math.PI)*14;return `<path d="M${x} ${y} l18 0 l-9 18z" fill="${cols[i%5]}"/>`}).join("");
+const burst=n=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return `<line x1="${Math.cos(a)*9}" y1="${Math.sin(a)*9}" x2="${Math.cos(a)*24}" y2="${Math.sin(a)*24}"/>`}).join("");
+$("fw1").innerHTML=burst(12);$("fw2").innerHTML=burst(10);
+const wc=["#e8284e","#ffc2d6","#39a6e6","#fff3c4","#ff8fb3","#cbe9fb"];
+$("wheelSvg").innerHTML=wc.map((c,i)=>{const a0=i/6*Math.PI*2,a1=(i+1)/6*Math.PI*2;return `<path d="M0 0 L${30*Math.cos(a0)} ${30*Math.sin(a0)} A30 30 0 0 1 ${30*Math.cos(a1)} ${30*Math.sin(a1)}Z" fill="${c}"/>`}).join("")+'<circle r="30" fill="none" stroke="#c9153a" stroke-width="3"/><circle r="6" fill="#fff" stroke="#c9153a" stroke-width="3"/>';
+
+// ---------- nav ----------
+let cur="start";
+function go(s){cur=s;document.querySelectorAll(".screen").forEach(e=>e.classList.toggle("on",e.id==="s-"+s));window.scrollTo(0,0)}
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+$("home").addEventListener("click",()=>go("start"));
+$("menu").addEventListener("click",()=>{go("staff");$("q").focus()});
+if(location.hash==="#staff")go("staff");
+
+// ---------- phone ----------
+let phone="";
+function checkBtn(){$("phoneBtn").disabled=!(valid(norm($("phone").value))&&$("agree").checked)}
+$("phone").addEventListener("input",e=>{const d=norm(e.target.value).slice(0,10);e.target.value=pretty(d);$("phoneMsg").textContent="";$("phoneField").classList.remove("err");checkBtn()});
+$("agree").addEventListener("change",checkBtn);
+const bad=m=>{$("phoneMsg").textContent=m;const f=$("phoneField");f.classList.remove("err");void f.offsetWidth;f.classList.add("err")};
+$("phoneForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const d=norm($("phone").value);
+  if(!valid(d))return bad(ERR.invalid_phone);
+  const r=await busy($("phoneBtn"),()=>api("register",{phone:d}));
+  if(!r.ok)return bad(errText(r.error));
+  phone=d;
+  if(r.player.status==="claimed")return bad("Số này đã tham gia và nhận quà rồi. Cảm ơn bạn!");
+  if(r.player.status==="won")return showWin(r.player);
+  startQuiz();
+});
+
+// ---------- quiz ----------
+let qi=0,tries=0;
+function startQuiz(){qi=0;tries=0;renderQ();go("quiz")}
+function renderQ(){
+  const Q=QS[qi];
+  $("dots").innerHTML=QS.map((_,i)=>`<span class="dot ${i<qi?"done":i===qi?"cur":""}"></span>`).join("");
+  $("qno").textContent=`Câu ${qi+1}/${QS.length}`;$("qbadge").textContent=`Câu ${qi+1}`;
+  $("qtext").textContent=Q.q;
+  $("opts").innerHTML=Q.o.map((t,i)=>`<button class="opt" data-i="${i}"><b>${"ABC"[i]} ·</b><span>${esc(t)}</span><span class="tick">✓</span></button>`).join("");
+  $("fb").innerHTML="";$("nextBtn").disabled=true;
+  $("nextBtn").innerHTML=(qi===QS.length-1?"Xem kết quả":"Câu tiếp theo")+" <i>➜</i>";
+}
+$("opts").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b||b.disabled)return;
+  const i=+b.dataset.i;
+  if(i===QS[qi].a){
+    b.classList.add("right");$("opts").querySelectorAll(".opt").forEach(x=>x.disabled=true);
+    $("fb").innerHTML='<span class="ok">Chính xác!</span>';$("nextBtn").disabled=false;
+  }else{
+    tries++;b.classList.add("wrong");b.querySelector(".tick").textContent="✕";b.disabled=true;
+    $("fb").innerHTML='<span class="no">Chưa đúng rồi, bạn chọn lại nhé!</span>';
+  }
+});
+$("nextBtn").addEventListener("click",async()=>{
+  if(qi<QS.length-1){qi++;renderQ();return}
+  const r=await busy($("nextBtn"),()=>api("complete",{phone,wrong:tries}));
+  if(!r.ok){$("fb").innerHTML=`<span class="no">${esc(errText(r.error))}</span>`;return}
+  showWin(r.player);confetti();
+});
+
+// ---------- win ----------
+let clockT,winCode="";
+function showWin(p){
+  winCode=p.code;
+  $("code").textContent=p.code;
+  $("maskPhone").textContent=p.phone.slice(0,3)+"• ••• "+p.phone.slice(-3);
+  $("pass").classList.toggle("used",p.status==="claimed");
+  $("claimTime").textContent=p.claimed_at?p.claimed_at.slice(11,16)+(p.gift?" · "+p.gift:""):"";
+  $("staffBtn").style.display=p.status==="claimed"?"none":"";
+  clearInterval(clockT);const tick=()=>$("clock").textContent=new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",second:"2-digit"});tick();clockT=setInterval(tick,1000);
+  go("win");
+}
+
+// ---------- claim modal ----------
+let claimCode="",afterClaim=null,giftList=null;
+async function openClaim(code,cb){
+  claimCode=code;afterClaim=cb;
+  $("mText").textContent=`Mã ${code} · chọn quà khách nhận và nhập PIN nhân viên`+(API_URL?"":" (demo: 1212)");
+  $("pin").value="";$("pinMsg").textContent="";$("modal").classList.add("on");
+  if(!giftList){const r=await api("gifts");giftList=r.ok?r.gifts:[]}
+  $("gift").innerHTML='<option value="">Chọn quà…</option>'+giftList.map(g=>`<option>${esc(g)}</option>`).join("");
+  $("gift").style.display=giftList.length?"":"none";
+  $("gift").focus();
+}
+const closePin=()=>$("modal").classList.remove("on");
+$("staffBtn").addEventListener("click",()=>openClaim(winCode,showWin));
+$("mCancel").addEventListener("click",closePin);
+$("pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("mOk").click()});
+$("mOk").addEventListener("click",async()=>{
+  if(giftList&&giftList.length&&!$("gift").value){$("pinMsg").textContent="Chọn quà trước nhé";return}
+  if(!$("pin").value){$("pinMsg").textContent="Nhập mã PIN";return}
+  const r=await busy($("mOk"),()=>api("claim",{code:claimCode,pin:$("pin").value,gift:$("gift").value}));
+  if(!r.ok){$("pinMsg").textContent=errText(r.error);if(r.player&&afterClaim){closePin();afterClaim(r.player)}return}
+  closePin();afterClaim&&afterClaim(r.player);
+});
+
+// ---------- staff lookup ----------
+const label={playing:["Chưa hoàn thành","g"],won:["Chờ quay",""],claimed:["Đã quay","y"]};
+function renderPlayer(p){
+  const [t,c]=label[p.status];
+  $("sres").innerHTML=`<div class="pl"><div class="top"><span class="ph">${esc(pretty(p.phone))}</span><span class="tag ${c}">${t}</span></div>
+  <dl><dt>Mã</dt><dd>${esc(p.code||"—")}</dd><dt>Đăng ký</dt><dd>${esc(p.registered_at||"—")}</dd><dt>Hoàn thành</dt><dd>${esc(p.completed_at||"—")}</dd>
+  ${p.claimed_at?`<dt>Nhận quà</dt><dd>${esc(p.claimed_at)}</dd><dt>Quà</dt><dd>${esc(p.gift||"—")}</dd><dt>Nhân viên</dt><dd>${esc(p.claimed_by)}</dd>`:""}</dl>
+  ${p.status==="won"?'<button class="btn" id="sClaim" style="margin-top:14px;max-width:none">Xác nhận đã quay</button>':""}</div>`;
+  if(p.status==="won")$("sClaim").addEventListener("click",()=>openClaim(p.code,renderPlayer));
+}
+$("lookupForm").addEventListener("submit",async e=>{
+  e.preventDefault();$("qMsg").textContent="";$("sres").innerHTML="";
+  const q=$("q").value.trim();if(!q)return;
+  $("qBtn").disabled=true;const r=await api("lookup",{query:q});$("qBtn").disabled=false;
+  if(!r.ok){$("qMsg").textContent=errText(r.error);return}
+  renderPlayer(r.player);
+});
+
+// ---------- confetti ----------
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const cv=$("confetti"),r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;
+  cv.width=r.width*dpr;cv.height=r.height*dpr;const c=cv.getContext("2d");c.scale(dpr,dpr);
+  const pc=["#e8284e","#39a6e6","#ffc2d6","#ffd34d","#b9a7f2","#ff8fb3"];
+  const P=Array.from({length:140},()=>({x:r.width/2+(Math.random()-.5)*60,y:r.height*.3,vx:(Math.random()-.5)*11,vy:-Math.random()*12-4,s:5+Math.random()*6,rot:Math.random()*6,vr:(Math.random()-.5)*.3,col:pc[Math.floor(Math.random()*pc.length)]}));
+  let f=0;
+  (function step(){
+    c.clearRect(0,0,r.width,r.height);
+    P.forEach(p=>{p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;c.save();c.translate(p.x,p.y);c.rotate(p.rot);c.fillStyle=p.col;c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);c.restore()});
+    if(++f<200)requestAnimationFrame(step);else c.clearRect(0,0,r.width,r.height);
+  })();
+}
+}
+</script>
+</body>
+</html>
