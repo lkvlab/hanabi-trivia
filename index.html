@@ -90,7 +90,7 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .field.err{border-color:#d32f2f;animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .cc{padding:0 12px;font-weight:700;color:var(--navy);border-right:2px solid var(--pink);align-self:stretch;display:grid;place-items:center}
-.field input{flex:1;border:0;outline:0;padding:14px 12px;font-size:20px;font-weight:600;letter-spacing:1px;color:var(--ink);background:none}
+.field input{flex:1;border:0;outline:0;padding:14px 16px;font-size:20px;font-weight:600;letter-spacing:1px;color:var(--ink);background:none}
 .msg{min-height:20px;font-size:13px;color:#d32f2f;margin-top:6px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#7a3a57;cursor:pointer;margin-top:4px}
 .chk input{width:22px;height:22px;accent-color:var(--red);flex:none;margin:0}
@@ -104,7 +104,7 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
     <h2>Nhập số điện thoại</h2>
     <p>Mỗi số điện thoại được chơi 1 lần. Số này dùng để xác nhận khi bạn nhận quà.</p>
     <label class="lbl" for="phone">Số điện thoại</label>
-    <div class="field" id="phoneField"><span class="cc">+84</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="0912 345 678" maxlength="12"></div>
+    <div class="field" id="phoneField"><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="0912 345 678" maxlength="12"></div>
     <div class="msg" id="phoneMsg" role="alert"></div>
     <label class="chk"><input type="checkbox" id="agree"> <span>Tôi đồng ý để Inochi lưu số điện thoại cho chương trình và gửi thông tin ưu đãi.</span></label>
   </form>
