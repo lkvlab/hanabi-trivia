@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trivia Hanabi</title>
+<title>Giải đố cùng Hanabi</title>
 <meta name="claude:search" content="Demo web app mini game trắc nghiệm trên điện thoại cho sự kiện ra mắt bộ sưu tập bình Hanabi của Inochi. Người chơi nhập số điện thoại, trả lời 5 câu hỏi, rồi nhận màn hình chúc mừng có mã xác nhận để quay vòng quay quà tại booth. Giao diện hồng pastel với cờ dây, pháo hoa và hoa giấy, kèm trang nhân viên xem danh sách người chơi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,7 +75,6 @@ main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;paddi
 <section class="screen on" id="s-start">
   <div style="margin-top:44px" class="chip"><b>12.12</b> AEON MALL TÂN PHÚ</div>
   <h1 class="title display"><span class="t1">Giải đố cùng</span><span class="t2">Hanabi</span></h1>
-  <div class="ribbon">Trả lời đúng 5 câu – quay quà liền tay</div>
   <p class="lead">Tham gia ngay để nhận lượt quay vòng quay may mắn tại booth Hanabi.</p>
   <img class="hero" src="hero.webp" alt="Bộ ba bình Hanabi trên bục quà">
   <button class="btn" data-go="phone">Tham gia ngay <i>➜</i></button>
@@ -100,7 +99,7 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 <!-- 2. Phone -->
 <section class="screen" id="s-phone">
   <div style="margin-top:44px" class="chip">Bước 1/2 · Đăng ký</div>
-  <h1 class="title display" style="font-size:clamp(34px,10vw,44px)"><span class="t1">Trivia</span><span class="t2">Hanabi</span></h1>
+  <h1 class="title display" style="font-size:clamp(30px,8.6vw,40px)"><span class="t1">Giải đố cùng</span><span class="t2">Hanabi</span></h1>
   <form class="card" id="phoneForm" novalidate>
     <h2>Nhập số điện thoại</h2>
     <p>Mỗi số điện thoại được chơi 1 lần. Số này dùng để xác nhận khi bạn nhận quà.</p>
@@ -142,7 +141,7 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 <section class="screen" id="s-quiz">
   <div class="qhead" id="dots"></div>
   <div class="chip qno" id="qno">Câu 1/5</div>
-  <h1 class="title display qtitle"><span class="t1">Trivia</span><span class="t2">Hanabi</span></h1>
+  <h1 class="title display qtitle"><span class="t1">Giải đố cùng</span><span class="t2">Hanabi</span></h1>
   <div class="badge" id="qbadge">Câu 1</div>
   <div class="qbox" id="qtext"></div>
   <div class="opts" id="opts" role="group" aria-label="Các đáp án"></div>
@@ -174,22 +173,19 @@ canvas#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:
 
 <!-- 4. Congrats -->
 <section class="screen" id="s-win">
-  <div class="chip done-chip">✓ Hoàn thành 5/5</div>
-  <h1 class="title display"><span class="t1">Bạn hiểu</span><span class="t2">Hanabi!</span></h1>
-  <div class="ribbon">Hanabi chúc mừng bạn</div>
+  <h1 class="title display" style="margin-top:52px"><span class="t1">Hanabi chúc mừng</span><span class="t2">bạn</span></h1>
   <div class="pass" id="pass">
     <svg class="wheel" viewBox="-32 -32 64 64" aria-hidden="true" id="wheelSvg"></svg>
     <h2>Mời bạn quay vòng quay</h2>
     <div style="font-size:14px;color:#8a4363">Đưa màn hình này cho nhân viên tại booth</div>
-    <div class="code" id="code">HNB-0000</div>
+    <div class="code" id="code" hidden></div>
     <div class="meta">
       <div>SĐT<b id="maskPhone">09•• ••• •••</b></div>
-      <div style="text-align:right"><span class="live">Đang hoạt động</span><b id="clock">--:--:--</b></div>
+      <div hidden><b id="clock"></b></div>
     </div>
     <div class="claimed">✓ Đã nhận quà lúc <span id="claimTime"></span></div>
   </div>
-  <img class="hero sm" src="hero.webp" alt="">
-  <div style="font-weight:600;font-size:14px;margin-top:auto">Cảm ơn bạn đã tham gia trò chơi</div>
+  <div style="font-weight:600;font-size:14px;margin-top:22px">Cảm ơn bạn đã tham gia trò chơi</div>
   <button class="staffLink" id="staffBtn">Dành cho nhân viên: xác nhận đã quay</button>
 </section>
 
@@ -214,8 +210,8 @@ canvas#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:
   <div style="margin-top:44px" class="chip">Dành cho nhân viên</div>
   <h1 class="title display" style="font-size:38px"><span class="t1">Xác nhận</span><span class="t2">quà tặng</span></h1>
   <form class="card" id="lookupForm" novalidate>
-    <label class="lbl" for="q">Mã HNB-xxxx hoặc số điện thoại khách</label>
-    <div class="search"><input id="q" autocomplete="off" placeholder="HNB-1234"><button type="submit" id="qBtn">Tra cứu</button></div>
+    <label class="lbl" for="q">Số điện thoại khách</label>
+    <div class="search"><input id="q" autocomplete="off" placeholder="0912 345 678"><button type="submit" id="qBtn">Tra cứu</button></div>
     <div class="msg" id="qMsg"></div>
   </form>
   <div class="res" id="sres"></div>
@@ -367,7 +363,7 @@ let clockT,winCode="";
 function showWin(p){
   winCode=p.code;
   $("code").textContent=p.code;
-  $("maskPhone").textContent=p.phone.slice(0,3)+"• ••• "+p.phone.slice(-3);
+  $("maskPhone").textContent=String(p.phone).replace(/(\d{4})(\d{3})(\d{3})/,"$1 $2 $3");
   $("pass").classList.toggle("used",p.status==="claimed");
   $("claimTime").textContent=p.claimed_at?p.claimed_at.slice(11,16)+(p.gift?" · "+p.gift:""):"";
   $("staffBtn").style.display=p.status==="claimed"?"none":"";
@@ -379,7 +375,7 @@ function showWin(p){
 let claimCode="",afterClaim=null,giftList=null;
 async function openClaim(code,cb){
   claimCode=code;afterClaim=cb;
-  $("mText").textContent=`Mã ${code} · chọn quà khách nhận và nhập PIN nhân viên`+(API_URL?"":" (demo: 1212)");
+  $("mText").textContent="Chọn quà khách nhận và nhập PIN nhân viên"+(API_URL?"":" (demo: 1212)");
   $("pin").value="";$("pinMsg").textContent="";$("modal").classList.add("on");
   if(!giftList){const r=await api("gifts");giftList=r.ok?r.gifts:[]}
   $("gift").innerHTML='<option value="">Chọn quà…</option>'+giftList.map(g=>`<option>${esc(g)}</option>`).join("");
@@ -403,7 +399,7 @@ const label={playing:["Chưa hoàn thành","g"],won:["Chờ quay",""],claimed:["
 function renderPlayer(p){
   const [t,c]=label[p.status];
   $("sres").innerHTML=`<div class="pl"><div class="top"><span class="ph">${esc(pretty(p.phone))}</span><span class="tag ${c}">${t}</span></div>
-  <dl><dt>Mã</dt><dd>${esc(p.code||"—")}</dd><dt>Đăng ký</dt><dd>${esc(p.registered_at||"—")}</dd><dt>Hoàn thành</dt><dd>${esc(p.completed_at||"—")}</dd>
+  <dl><dt>Đăng ký</dt><dd>${esc(p.registered_at||"—")}</dd><dt>Hoàn thành</dt><dd>${esc(p.completed_at||"—")}</dd>
   ${p.claimed_at?`<dt>Nhận quà</dt><dd>${esc(p.claimed_at)}</dd><dt>Quà</dt><dd>${esc(p.gift||"—")}</dd><dt>Nhân viên</dt><dd>${esc(p.claimed_by)}</dd>`:""}</dl>
   ${p.status==="won"?'<button class="btn" id="sClaim" style="margin-top:14px;max-width:none">Xác nhận đã quay</button>':""}</div>`;
   if(p.status==="won")$("sClaim").addEventListener("click",()=>openClaim(p.code,renderPlayer));
