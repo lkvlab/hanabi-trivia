@@ -92,6 +92,7 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .cc{padding:0 12px;font-weight:700;color:var(--navy);border-right:2px solid var(--pink);align-self:stretch;display:grid;place-items:center}
 .field input{flex:1;border:0;outline:0;padding:14px 16px;font-size:20px;font-weight:600;letter-spacing:1px;color:var(--ink);background:none}
 .msg{min-height:20px;font-size:13px;color:#d32f2f;margin-top:6px}
+.msg.soft{color:#8a4363}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#7a3a57;cursor:pointer;margin-top:4px}
 .chk input{width:22px;height:22px;accent-color:var(--red);flex:none;margin:0}
 </style>
@@ -313,7 +314,8 @@ if(location.hash==="#staff")go("staff");
 // ---------- phone ----------
 let phone="";
 function checkBtn(){$("phoneBtn").disabled=!(valid(norm($("phone").value))&&$("agree").checked)}
-$("phone").addEventListener("input",e=>{const d=norm(e.target.value).slice(0,10);e.target.value=pretty(d);$("phoneMsg").textContent="";$("phoneField").classList.remove("err");checkBtn()});
+function hint(d){const m=$("phoneMsg");m.classList.remove("soft");if(!d||valid(d)){m.textContent="";return}if(d.length<10){m.textContent="Số chưa đủ 10 chữ số";m.classList.add("soft")}else{m.textContent="Số Việt Nam bắt đầu bằng 03, 05, 07, 08 hoặc 09"}}
+$("phone").addEventListener("input",e=>{const d=norm(e.target.value).slice(0,10);e.target.value=pretty(d);hint(d);$("phoneField").classList.remove("err");checkBtn()});
 $("agree").addEventListener("change",checkBtn);
 const bad=m=>{$("phoneMsg").textContent=m;const f=$("phoneField");f.classList.remove("err");void f.offsetWidth;f.classList.add("err")};
 $("phoneForm").addEventListener("submit",async e=>{
