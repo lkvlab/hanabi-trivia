@@ -198,6 +198,13 @@ canvas#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:
 .pl dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 0;font-size:14px}
 .pl dt{color:#8a4363}.pl dd{margin:0;font-weight:600}
 .tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:#fdf0c0;color:#8a5a00;white-space:nowrap}
+.sum{margin-top:10px;font-size:13px;color:#8a4363;font-weight:600}
+.row{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:8px;box-shadow:0 2px 0 var(--pink2);text-align:left;display:flex;align-items:center;gap:10px}
+.row .ph{font:800 19px/1.1 "Baloo 2",system-ui,sans-serif;color:var(--ink);flex:1}
+.row .sub{display:block;font:500 12px/1.4 inherit;color:#8a4363;margin-top:3px}
+.row .mini{border:0;border-radius:99px;padding:8px 14px;font:700 13px/1 inherit;color:#fff;background:var(--red);cursor:pointer}
+.row .mini:active{transform:translateY(1px)}
+.empty{text-align:center;color:#8a4363;font-size:14px;padding:18px 0}
 .tag.y{background:#e2f6ea;color:#137a43}.tag.g{background:#eee;color:#666}
 .mode{margin-top:auto;padding-top:16px;font-size:12px;color:#a2557a}
 </style>
@@ -214,12 +221,12 @@ canvas#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:
     <button class="btn" id="gateBtn" type="submit" style="margin-top:14px">Mở trang nhân viên <i>➜</i></button>
   </form>
   <div id="staffBody" style="width:100%;display:none;flex-direction:column;align-items:center">
-    <form class="card" id="lookupForm" novalidate>
-      <label class="lbl" for="q">Số điện thoại khách</label>
-      <div class="search"><input id="q" autocomplete="off" placeholder="0912 345 678"><button type="submit" id="qBtn">Tra cứu</button></div>
+    <div class="card" style="padding:14px 16px">
+      <div class="search"><input id="q" autocomplete="off" inputmode="numeric" placeholder="Gõ số điện thoại để tìm"><button type="button" id="qBtn">Tải lại</button></div>
       <div class="msg" id="qMsg"></div>
-    </form>
-    <div class="res" id="sres"></div>
+      <div class="sum" id="sum"></div>
+    </div>
+    <div class="res" id="plist"></div>
     <div class="mode" id="modeNote"></div>
   </div>
 </section>
@@ -293,6 +300,7 @@ const local={
   complete({phone,wrong}){const d=ld(),p=d.find(x=>x.phone===phone);if(!p)return {ok:false,error:"not_registered"};if(!p.code){p.code="HNB-"+(1000+Math.floor(Math.random()*9000));p.completed_at=stamp();p.wrong=wrong;sv(d)}return {ok:true,player:st(p)}},
   lookup({query}){const q=String(query).trim().toUpperCase(),d=ld();const p=d.find(x=>x.code===q.replace(/^HNB-?/,"HNB-"))||d.find(x=>x.phone===norm(q));return p?{ok:true,player:st(p)}:{ok:false,error:"not_found"}},
   claim({code,pin,gift}){if(pin!=="1212")return {ok:false,error:"wrong_pin"};const d=ld(),p=d.find(x=>x.code===code);if(!p)return {ok:false,error:"not_found"};if(p.claimed_at)return {ok:false,error:"already_claimed",player:st(p)};Object.assign(p,{claimed_at:stamp(),claimed_by:"Staff demo",gift});sv(d);return {ok:true,player:st(p)}},
+  list({pin}){if(pin!=="1212")return {ok:false,error:"wrong_pin"};const d=ld().map(st).reverse();return {ok:true,staff:"Staff demo",players:d}},
   gifts(){return {ok:true,gifts:["Bình Hanabi","Ly Hanabi","Voucher 30%"]}}
 };
 const api=(action,data={})=>API_URL?remote(action,data):Promise.resolve(local[action](data));
@@ -314,17 +322,17 @@ function go(s){if(s==="start"||s==="phone")resetGame();cur=s;document.querySelec
 function resetGame(){const f=$("phone");if(!f)return;f.value="";$("agree").checked=false;$("phoneMsg").textContent="";$("phoneMsg").classList.remove("soft");$("phoneField").classList.remove("err");phone="";qi=0;tries=0;winCode="";checkBtn()}
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 $("home").addEventListener("click",()=>go("start"));
-const SKEY="hanabi_staff_ok";
+let staffPin="",staffName="",PLAYERS=[];
 function staffUnlock(on){$("gateForm").style.display=on?"none":"";$("staffBody").style.display=on?"flex":"none";if(on&&cur==="staff")$("q").focus()}
-try{staffUnlock(sessionStorage.getItem(SKEY)==="1")}catch(e){staffUnlock(false)}
+staffUnlock(false);
 $("gateForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const pin=$("gatePin").value.trim();
   if(!pin){$("gateMsg").textContent="Nhập PIN nhân viên.";return}
-  const r=await busy($("gateBtn"),()=>api("claim",{code:"",pin}));
-  if(r.error==="wrong_pin"){$("gateMsg").textContent="Sai mã PIN.";$("gatePin").value="";return}
-  try{sessionStorage.setItem(SKEY,"1")}catch(e2){}
-  $("gatePin").value="";$("gateMsg").textContent="";staffUnlock(true)
+  const r=await busy($("gateBtn"),()=>api("list",{pin}));
+  if(!r.ok){$("gateMsg").textContent=errText(r.error);$("gatePin").value="";return}
+  staffPin=pin;staffName=r.staff||"";PLAYERS=r.players||[];
+  $("gatePin").value="";$("gateMsg").textContent="";staffUnlock(true);drawList();
 });
 if(location.hash==="#staff")go("staff");
 window.addEventListener("hashchange",()=>{if(location.hash==="#staff")go("staff")});
@@ -391,10 +399,10 @@ function showWin(p){
 
 // ---------- claim modal ----------
 let claimCode="",afterClaim=null,giftList=null;
-async function openClaim(code,cb){
+async function openClaim(code,cb,prefill){
   claimCode=code;afterClaim=cb;
   $("mText").textContent="Chọn quà khách nhận và nhập PIN nhân viên"+(API_URL?"":" (demo: 1212)");
-  $("pin").value="";$("pinMsg").textContent="";$("modal").classList.add("on");
+  $("pin").value=prefill||"";$("pinMsg").textContent="";$("modal").classList.add("on");
   if(!giftList){const r=await api("gifts");giftList=r.ok?r.gifts:[]}
   $("gift").innerHTML='<option value="">Chọn quà…</option>'+giftList.map(g=>`<option>${esc(g)}</option>`).join("");
   $("gift").style.display=giftList.length?"":"none";
@@ -414,20 +422,31 @@ $("mOk").addEventListener("click",async()=>{
 
 // ---------- staff lookup ----------
 const label={playing:["Chưa hoàn thành","g"],won:["Chờ quay",""],claimed:["Đã quay","y"]};
-function renderPlayer(p){
-  const [t,c]=label[p.status];
-  $("sres").innerHTML=`<div class="pl"><div class="top"><span class="ph">${esc(pretty(p.phone))}</span><span class="tag ${c}">${t}</span></div>
-  <dl><dt>Đăng ký</dt><dd>${esc(p.registered_at||"—")}</dd><dt>Hoàn thành</dt><dd>${esc(p.completed_at||"—")}</dd>
-  ${p.claimed_at?`<dt>Nhận quà</dt><dd>${esc(p.claimed_at)}</dd><dt>Quà</dt><dd>${esc(p.gift||"—")}</dd><dt>Nhân viên</dt><dd>${esc(p.claimed_by)}</dd>`:""}</dl>
-  ${p.status==="won"?'<button class="btn" id="sClaim" style="margin-top:14px;max-width:none">Xác nhận đã quay</button>':""}</div>`;
-  if(p.status==="won")$("sClaim").addEventListener("click",()=>openClaim(p.code,renderPlayer));
+function drawList(){
+  const qv=norm($("q").value);
+  const rows=qv?PLAYERS.filter(p=>String(p.phone).indexOf(qv)>=0):PLAYERS;
+  const won=PLAYERS.filter(p=>p.status==="won").length;
+  $("sum").textContent=`${PLAYERS.length} khách · ${won} đang chờ quay`+(qv?` · tìm thấy ${rows.length}`:"");
+  if(!rows.length){$("plist").innerHTML=`<div class="empty">${PLAYERS.length?"Không có số nào khớp.":"Chưa có khách nào."}</div>`;return}
+  $("plist").innerHTML=rows.slice(0,300).map(p=>{
+    const [tx,c]=label[p.status];
+    const sub=p.status==="claimed"?`Đã nhận${p.gift?" · "+esc(p.gift):""}${p.claimed_by?" · "+esc(p.claimed_by):""}`:(p.completed_at?"Xong lúc "+esc(p.completed_at.slice(11)):"Đăng ký "+esc(String(p.registered_at||"").slice(11)));
+    return `<div class="row"><span class="ph">${esc(pretty(p.phone))}<span class="sub">${sub}</span></span>`+
+      (p.status==="won"?`<button class="mini" data-code="${esc(p.code)}">Xác nhận</button>`:`<span class="tag ${c}">${tx}</span>`)+`</div>`;
+  }).join("");
 }
-$("lookupForm").addEventListener("submit",async e=>{
-  e.preventDefault();$("qMsg").textContent="";$("sres").innerHTML="";
-  const q=$("q").value.trim();if(!q)return;
-  $("qBtn").disabled=true;const r=await api("lookup",{query:q});$("qBtn").disabled=false;
+function upsert(p){const i=PLAYERS.findIndex(x=>x.phone===p.phone);if(i>=0)PLAYERS[i]=p;else PLAYERS.unshift(p);drawList()}
+$("q").addEventListener("input",drawList);
+$("plist").addEventListener("click",e=>{
+  const b=e.target.closest(".mini");if(!b)return;
+  openClaim(b.dataset.code,upsert,staffPin);
+});
+$("qBtn").addEventListener("click",async()=>{
+  if(!staffPin)return;
+  $("qMsg").textContent="";
+  const r=await busy($("qBtn"),()=>api("list",{pin:staffPin}));
   if(!r.ok){$("qMsg").textContent=errText(r.error);return}
-  renderPlayer(r.player);
+  PLAYERS=r.players||[];drawList();
 });
 
 // ---------- confetti ----------
