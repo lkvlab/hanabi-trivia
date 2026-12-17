@@ -15,7 +15,7 @@
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 20px 40px;
 background:linear-gradient(180deg,#fdfaea,#f6eccd);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
 h1{margin:0;text-align:center;font:800 30px/1.15 "Baloo 2",system-ui,sans-serif;color:var(--red2)}
-.sub{margin:0;text-align:center;font-size:14px;color:#8a4363}
+.logo{width:148px;height:auto;display:block}
 .card{background:#fff;border-radius:24px;padding:18px;box-shadow:0 6px 0 var(--pink2),0 16px 36px rgba(176,39,68,.14);max-width:420px;width:100%}
 .card img{width:100%;display:block;border-radius:12px}
 .url{font:600 15px/1.4 "Be Vietnam Pro",system-ui,sans-serif;color:var(--navy);word-break:break-all;text-align:center;text-decoration:none}
@@ -25,14 +25,13 @@ h1{margin:0;text-align:center;font:800 30px/1.15 "Baloo 2",system-ui,sans-serif;
 .btn.s{background:#fff;color:var(--red2);box-shadow:0 3px 0 var(--pink2)}
 .btn:active{transform:translateY(2px)}
 .note{max-width:420px;text-align:center;font-size:13px;color:#8a4363}
-@media print{body{background:#fff;padding:0}.btns,.sub{display:none}.card{box-shadow:none}}
+@media print{body{background:#fff;padding:0}.btns{display:none}.card{box-shadow:none}}
 </style>
 </head>
 <body>
+<img class="logo" src="/inochi-logo.png" alt="inochi">
 <h1>Giải đố cùng Hanabi</h1>
-<p class="sub">Quét mã để chơi và nhận lượt quay · 12.12 AEON Mall Tân Phú</p>
 <div class="card"><img src="/qr.png" alt="Mã QR trò chơi Giải đố cùng Hanabi"></div>
-<a class="url" href="https://hanabi-trivia.vercel.app">hanabi-trivia.vercel.app</a>
 <div class="btns">
   <a class="btn p" href="/qr.png" download="QR Giai do cung Hanabi.png">Tải ảnh QR</a>
   <button class="btn s" onclick="window.print()">In mã</button>
