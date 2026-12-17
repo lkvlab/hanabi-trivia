@@ -44,9 +44,9 @@ module.exports = async (req, res) => {
     if (b.action === 'login') {
       const pin = String(b.pin || '').trim();
       if (!pin) return res.status(200).json({ ok: false, error: 'wrong_pin' });
-      const who = await gs('pin', { pin });
+      // Goi song song cho nhanh: kiem tra PIN va lay danh sach cung luc
+      const [who, list] = await Promise.all([gs('pin', { pin }), gs('list', {})]);
       if (!who || !who.ok) return res.status(200).json({ ok: false, error: (who && who.error) || 'wrong_pin' });
-      const list = await gs('list', {});
       return res.status(200).json({
         ok: true,
         staff: who.staff,
