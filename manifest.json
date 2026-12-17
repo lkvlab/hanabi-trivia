@@ -1,0 +1,17 @@
+{
+  "name": "Giải đố cùng Hanabi",
+  "short_name": "Hanabi",
+  "description": "Minigame trắc nghiệm Inochi Hanabi Collection — AEON Mall Tân Phú 12.12",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdfaea",
+  "theme_color": "#fdfaea",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
