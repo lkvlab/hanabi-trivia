@@ -58,7 +58,7 @@ main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;paddi
   <header>
     <button class="icon" id="home" aria-label="Về trang đầu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></button>
     <div class="logo">inochi</div>
-    <button class="icon" id="menu" aria-label="Trang nhân viên"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <span class="icon" aria-hidden="true"></span>
   </header>
 
   <svg class="bunting" viewBox="0 0 460 40" preserveAspectRatio="none" aria-hidden="true">
@@ -206,13 +206,22 @@ canvas#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:
 <section class="screen" id="s-staff">
   <div style="margin-top:44px" class="chip">Dành cho nhân viên</div>
   <h1 class="title display" style="font-size:38px"><span class="t1">Xác nhận</span><span class="t2">quà tặng</span></h1>
-  <form class="card" id="lookupForm" novalidate>
-    <label class="lbl" for="q">Số điện thoại khách</label>
-    <div class="search"><input id="q" autocomplete="off" placeholder="0912 345 678"><button type="submit" id="qBtn">Tra cứu</button></div>
-    <div class="msg" id="qMsg"></div>
+  <form class="card" id="gateForm" novalidate>
+    <h2>Khu vực nhân viên</h2>
+    <p>Nhập PIN nhân viên để mở danh sách khách.</p>
+    <input class="pin" id="gatePin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" maxlength="8">
+    <div class="msg" id="gateMsg"></div>
+    <button class="btn" id="gateBtn" type="submit" style="margin-top:14px">Mở trang nhân viên <i>➜</i></button>
   </form>
-  <div class="res" id="sres"></div>
-  <div class="mode" id="modeNote"></div>
+  <div id="staffBody" hidden style="width:100%;display:flex;flex-direction:column;align-items:center">
+    <form class="card" id="lookupForm" novalidate>
+      <label class="lbl" for="q">Số điện thoại khách</label>
+      <div class="search"><input id="q" autocomplete="off" placeholder="0912 345 678"><button type="submit" id="qBtn">Tra cứu</button></div>
+      <div class="msg" id="qMsg"></div>
+    </form>
+    <div class="res" id="sres"></div>
+    <div class="mode" id="modeNote"></div>
+  </div>
 </section>
 
   </main>
@@ -301,11 +310,24 @@ $("wheelSvg").innerHTML=wc.map((c,i)=>{const a0=i/6*Math.PI*2,a1=(i+1)/6*Math.PI
 
 // ---------- nav ----------
 let cur="start";
-function go(s){cur=s;document.querySelectorAll(".screen").forEach(e=>e.classList.toggle("on",e.id==="s-"+s));window.scrollTo(0,0)}
+function go(s){if(s==="start"||s==="phone")resetGame();cur=s;document.querySelectorAll(".screen").forEach(e=>e.classList.toggle("on",e.id==="s-"+s));window.scrollTo(0,0)}
+function resetGame(){const f=$("phone");if(!f)return;f.value="";$("agree").checked=false;$("phoneMsg").textContent="";$("phoneMsg").classList.remove("soft");$("phoneField").classList.remove("err");phone="";qi=0;tries=0;winCode="";checkBtn()}
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 $("home").addEventListener("click",()=>go("start"));
-$("menu").addEventListener("click",()=>{go("staff");$("q").focus()});
+const SKEY="hanabi_staff_ok";
+function staffUnlock(on){$("gateForm").style.display=on?"none":"";$("staffBody").hidden=!on;if(on&&cur==="staff")$("q").focus()}
+try{staffUnlock(sessionStorage.getItem(SKEY)==="1")}catch(e){staffUnlock(false)}
+$("gateForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const pin=$("gatePin").value.trim();
+  if(!pin){$("gateMsg").textContent="Nhập PIN nhân viên.";return}
+  const r=await busy($("gateBtn"),()=>api("claim",{code:"",pin}));
+  if(r.error==="wrong_pin"){$("gateMsg").textContent="Sai mã PIN.";$("gatePin").value="";return}
+  try{sessionStorage.setItem(SKEY,"1")}catch(e2){}
+  $("gatePin").value="";$("gateMsg").textContent="";staffUnlock(true)
+});
 if(location.hash==="#staff")go("staff");
+window.addEventListener("hashchange",()=>{if(location.hash==="#staff")go("staff")});
 
 // ---------- phone ----------
 let phone="";
