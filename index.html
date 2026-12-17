@@ -41,7 +41,7 @@ main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;paddi
 .t1{color:var(--red)}.t2{color:var(--blue);text-shadow:0 -2px 0 #8ed6fb}
 .ribbon{display:inline-block;background:linear-gradient(180deg,#f6cfe0,#ff9fbf);color:var(--red2);font-weight:700;padding:6px 18px;border-radius:999px;box-shadow:0 3px 0 #f07aa0;font-size:15px}
 .lead{margin:10px auto 0;max-width:30ch;font-weight:500;color:var(--ink)}
-.hero{width:100%;max-width:none;margin:10px 0 0;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 6px 18px rgba(201,21,58,.12)}
+.hero{width:calc(100% + 40px);max-width:none;margin:14px -20px 0;aspect-ratio:16/9;object-fit:cover;display:block}
 .hero.sm{width:86%;margin:6px auto 0}
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;min-height:56px;margin-top:auto;border:0;border-radius:999px;background:linear-gradient(180deg,#df6279,var(--red2));color:#fff;font:800 21px/1 "Baloo 2",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.3px;box-shadow:0 5px 0 #a02240,0 10px 24px rgba(201,21,58,.35);cursor:pointer;transition:transform .1s,box-shadow .1s,opacity .2s}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a02240}
@@ -76,7 +76,7 @@ main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;paddi
   <div style="margin-top:44px" class="chip"><b>12.12</b> AEON MALL TÂN PHÚ</div>
   <h1 class="title display"><span class="t1">Giải đố cùng</span><span class="t2">Hanabi</span></h1>
   <p class="lead">Tham gia ngay để nhận lượt quay vòng quay may mắn tại booth Hanabi.</p>
-  <img class="hero" src="hero.webp" alt="Bộ ba bình Hanabi trên bục quà">
+  <img class="hero" src="hero.webp" alt="Hanabi Collection - Bright every day">
   <button class="btn" data-go="phone">Tham gia ngay <i>➜</i></button>
 </section>
 
@@ -109,7 +109,6 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
     <div class="msg" id="phoneMsg" role="alert"></div>
     <label class="chk"><input type="checkbox" id="agree"> <span>Tôi đồng ý để Inochi lưu số điện thoại cho chương trình và gửi thông tin ưu đãi.</span></label>
   </form>
-  <img class="hero sm" src="hero.webp" alt="">
   <button class="btn" id="phoneBtn" form="phoneForm" type="submit" disabled>Bắt đầu chơi <i>➜</i></button>
 </section>
 
@@ -142,7 +141,6 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 <section class="screen" id="s-quiz">
   <div class="chip qno" id="qno">Câu 1/5</div>
   <h1 class="title display qtitle"><span class="t1">Giải đố cùng</span><span class="t2">Hanabi</span></h1>
-  <div class="badge" id="qbadge">Câu 1</div>
   <div class="qbox" id="qtext"></div>
   <div class="opts" id="opts" role="group" aria-label="Các đáp án"></div>
   <div class="fb" id="fb" aria-live="polite"></div>
@@ -333,7 +331,7 @@ let qi=0,tries=0;
 function startQuiz(){qi=0;tries=0;renderQ();go("quiz")}
 function renderQ(){
   const Q=QS[qi];
-  $("qno").textContent=`Câu ${qi+1}/${QS.length}`;$("qbadge").textContent=`Câu ${qi+1}`;
+  $("qno").textContent=`Câu ${qi+1}/${QS.length}`;
   $("qtext").textContent=Q.q;
   $("opts").innerHTML=Q.o.map((t,i)=>`<button class="opt" data-i="${i}"><b>${"ABC"[i]} ·</b><span>${esc(t)}</span><span class="tick">✓</span></button>`).join("");
   $("fb").innerHTML="";$("nextBtn").disabled=true;
