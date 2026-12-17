@@ -118,7 +118,7 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .dot{width:26px;height:8px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--pink2);transition:background .3s}
 .dot.done{background:var(--red);box-shadow:none}
 .dot.cur{background:var(--blue);box-shadow:none}
-.qno{margin-top:10px}
+.qno{margin-top:44px}
 .qtitle{margin:8px 0 0;font-size:clamp(32px,9vw,40px)}
 .badge{display:inline-block;margin-top:-4px;background:linear-gradient(180deg,#ffc0d4,#ff8db0);color:#fff;font:800 18px/1 "Baloo 2",system-ui,sans-serif;padding:7px 20px 5px;border-radius:8px;box-shadow:0 3px 0 #e6648e;-webkit-text-stroke:0}
 .qbox{width:100%;margin-top:14px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 4px 0 var(--pink2);font-weight:700;font-size:19px;line-height:1.35;color:var(--red2)}
@@ -140,7 +140,6 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 
 <!-- 3. Quiz -->
 <section class="screen" id="s-quiz">
-  <div class="qhead" id="dots"></div>
   <div class="chip qno" id="qno">Câu 1/5</div>
   <h1 class="title display qtitle"><span class="t1">Giải đố cùng</span><span class="t2">Hanabi</span></h1>
   <div class="badge" id="qbadge">Câu 1</div>
@@ -335,7 +334,6 @@ let qi=0,tries=0;
 function startQuiz(){qi=0;tries=0;renderQ();go("quiz")}
 function renderQ(){
   const Q=QS[qi];
-  $("dots").innerHTML=QS.map((_,i)=>`<span class="dot ${i<qi?"done":i===qi?"cur":""}"></span>`).join("");
   $("qno").textContent=`Câu ${qi+1}/${QS.length}`;$("qbadge").textContent=`Câu ${qi+1}`;
   $("qtext").textContent=Q.q;
   $("opts").innerHTML=Q.o.map((t,i)=>`<button class="opt" data-i="${i}"><b>${"ABC"[i]} ·</b><span>${esc(t)}</span><span class="tick">✓</span></button>`).join("");
