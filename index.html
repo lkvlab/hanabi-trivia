@@ -183,7 +183,7 @@ canvas#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:
       <div>SĐT<b id="maskPhone">09•• ••• •••</b></div>
       <div hidden><b id="clock"></b></div>
     </div>
-    <div class="claimed">✓ Đã nhận quà lúc <span id="claimTime"></span></div>
+    <div class="claimed">✓ Chúc mừng bạn đã nhận quà từ Inochi Hanabi</div>
   </div>
   <div style="font-weight:600;font-size:14px;margin-top:22px">Cảm ơn bạn đã tham gia trò chơi</div>
   <button class="staffLink" id="staffBtn">Dành cho nhân viên: xác nhận đã quay</button>
@@ -363,9 +363,8 @@ let clockT,winCode="";
 function showWin(p){
   winCode=p.code;
   $("code").textContent=p.code;
-  $("maskPhone").textContent=String(p.phone).replace(/(\d{4})(\d{3})(\d{3})/,"$1 $2 $3");
+  $("maskPhone").textContent=String(p.phone).slice(0,3)+"•• ••• "+String(p.phone).slice(-3);
   $("pass").classList.toggle("used",p.status==="claimed");
-  $("claimTime").textContent=p.claimed_at?p.claimed_at.slice(11,16)+(p.gift?" · "+p.gift:""):"";
   $("staffBtn").style.display=p.status==="claimed"?"none":"";
   clearInterval(clockT);const tick=()=>$("clock").textContent=new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",second:"2-digit"});tick();clockT=setInterval(tick,1000);
   go("win");
