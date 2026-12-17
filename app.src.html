@@ -160,7 +160,7 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 <style>
 .done-chip{margin-top:44px;background:var(--red);color:#fff;box-shadow:0 3px 0 #a02240}
 .pass{position:relative;width:100%;margin-top:16px;background:#fff;border-radius:22px;padding:18px 16px;border:3px dashed var(--pink2);box-shadow:0 6px 0 var(--pink2);overflow:hidden}
-.pass::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);background-size:250% 100%;animation:shine 2.4s linear infinite;pointer-events:none}
+.pass::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.3) 50%,transparent 65%);background-size:250% 100%;animation:shine 3.2s linear infinite;pointer-events:none;z-index:1}
 @keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
 .pass h2{margin:0;font:800 22px/1.1 "Baloo 2",system-ui,sans-serif;color:var(--red);text-transform:uppercase}
 .pass .gift{width:112px;height:112px;margin:2px auto 6px;display:block;animation:bob 2.6s ease-in-out infinite}
@@ -171,10 +171,10 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .pass .gift .spark:nth-of-type(2){animation-delay:.45s}
 .pass .gift .spark:nth-of-type(3){animation-delay:.9s}
 @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
-.winline{margin:2px 0 0;font:800 clamp(21px,5.6vw,26px)/1.22 "Baloo 2",system-ui,sans-serif;color:var(--red2);text-transform:none;letter-spacing:.2px}
+.winline{margin:4px 0 0;font:800 clamp(20px,5.2vw,25px)/1.3 "Baloo 2",system-ui,sans-serif;color:var(--red2);text-transform:none!important;letter-spacing:.2px;position:relative;z-index:2}
 .winline span{display:inline-block;opacity:0;transform:translateY(12px);animation:riseIn .5s cubic-bezier(.2,.9,.3,1.4) forwards}
 .winline .hl{position:relative;color:var(--navy);white-space:nowrap}
-.winline .hl::after{content:"";position:absolute;left:-2px;right:-2px;bottom:1px;height:7px;border-radius:6px;background:var(--pink2);opacity:.55;z-index:-1;transform:scaleX(0);transform-origin:left;animation:swipe .5s ease .95s forwards}
+.winline .hl::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:6px;border-radius:6px;background:var(--pink2);opacity:.6;z-index:-1;transform:scaleX(0);transform-origin:left;animation:swipe .55s ease .9s forwards}
 @keyframes riseIn{to{opacity:1;transform:none}}
 @keyframes swipe{to{transform:scaleX(1)}}
 .winsub{margin-top:9px;font-size:14px;color:#8a4363}
@@ -349,14 +349,25 @@ window.addEventListener("hashchange",()=>{if(location.hash==="#staff")go("staff"
 let phone="",token="";
 function checkBtn(){$("phoneBtn").disabled=!(valid(norm($("phone").value))&&$("agree").checked)}
 function hint(d){const m=$("phoneMsg");m.classList.remove("soft");if(!d||valid(d)){m.textContent="";return}if(d.length<10){m.textContent="Số chưa đủ 10 chữ số";m.classList.add("soft")}else{m.textContent="Số Việt Nam bắt đầu bằng 03, 05, 07, 08 hoặc 09"}}
-$("phone").addEventListener("input",e=>{const d=norm(e.target.value).slice(0,10);e.target.value=pretty(d);hint(d);$("phoneField").classList.remove("err");checkBtn()});
-$("agree").addEventListener("change",checkBtn);
+let pre={phone:"",p:null},preT=0;
+function prefetchStart(){
+  const d=norm($("phone").value);
+  if(!valid(d)||!$("agree").checked)return;
+  if(pre.phone===d&&pre.p)return;
+  pre={phone:d,p:game("start",{phone:d})};
+}
+const preSoon=()=>{clearTimeout(preT);preT=setTimeout(prefetchStart,250)};
+$("phone").addEventListener("input",e=>{const d=norm(e.target.value).slice(0,10);e.target.value=pretty(d);hint(d);$("phoneField").classList.remove("err");checkBtn();preSoon()});
+$("agree").addEventListener("change",()=>{checkBtn();preSoon()});
+game("ping");
 const bad=m=>{$("phoneMsg").textContent=m;const f=$("phoneField");f.classList.remove("err");void f.offsetWidth;f.classList.add("err")};
 $("phoneForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const d=norm($("phone").value);
   if(!valid(d))return bad(ERR.invalid_phone);
-  const r=await busy($("phoneBtn"),()=>game("start",{phone:d}));
+  const waiting=(pre.phone===d&&pre.p)?pre.p:game("start",{phone:d});
+  pre={phone:"",p:null};
+  const r=await busy($("phoneBtn"),()=>waiting);
   if(!r.ok)return bad(r.error==="already_claimed"?"Số này đã tham gia và nhận quà rồi. Cảm ơn bạn!":errText(r.error));
   phone=d;
   if(r.done)return showWin(r.player);
@@ -402,12 +413,12 @@ $("nextBtn").addEventListener("click",()=>{
 });
 
 // ---------- win ----------
-const WIN_TEXT="Chúc mừng bạn đã nhận được phần quà từ Inochi nha";
+const WIN_TEXT="Chúc mừng bạn đã nhận được phần quà rực rỡ từ Inochi";
 function winType(){
   const el=$("winline");if(!el)return;
   const words=WIN_TEXT.split(" ");
   el.innerHTML=words.map((w,i)=>{
-    const hl=(w==="phần"||w==="quà");
+    const hl=(i>=6&&i<=9);
     return `<span${hl?' class="hl"':''} style="animation-delay:${(i*0.055).toFixed(3)}s">${esc(w)}</span>`;
   }).join(" ");
 }
