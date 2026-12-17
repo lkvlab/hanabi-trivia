@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--red:#e8284e;--red2:#c9153a;--blue:#39a6e6;--blue2:#1f7fc4;--pink:#ffd9e6;--pink2:#ffb8cf;--ink:#5a1630;--navy:#1b3f7a;--bg:#fde8f0}
+:root{color-scheme:light;--red:#d24760;--red2:#b02744;--blue:#82c1fd;--blue2:#4a8fd4;--pink:#f6ddea;--pink2:#f8a9cc;--ink:#4a2238;--navy:#3a4f93;--bg:#fbf7de}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
-body{background:linear-gradient(180deg,#ffeef5,#fbd3e2);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+body{background:linear-gradient(180deg,#fdfaea,#f6eccd);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit}
 .display{font-family:"Baloo 2",system-ui,sans-serif;line-height:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -21,7 +21,7 @@ button,input{font:inherit}
 <body>
 
 <style>
-.app{position:relative;max-width:460px;min-height:100dvh;margin:0 auto;background:radial-gradient(120% 60% at 50% 0%,#fff7fb 0%,#ffe3ee 55%,#fcd0e1 100%);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 60px rgba(201,21,58,.12)}
+.app{position:relative;max-width:460px;min-height:100dvh;margin:0 auto;background:radial-gradient(120% 60% at 50% 0%,#fdfbf0 0%,#fbf7de 52%,#f7e9cf 100%);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 60px rgba(178,39,68,.12)}
 header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:12px 16px 0}
 .icon{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--navy);cursor:pointer;border-radius:12px}
 .icon:focus-visible{outline:3px solid var(--blue)}
@@ -39,12 +39,12 @@ main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;paddi
 .title{margin:14px 0 6px;font-weight:800;font-size:clamp(38px,11vw,50px);text-transform:uppercase}
 .title span{display:block;-webkit-text-stroke:7px #fff;paint-order:stroke fill;filter:drop-shadow(0 3px 0 rgba(201,21,58,.25))}
 .t1{color:var(--red)}.t2{color:var(--blue);text-shadow:0 -2px 0 #8ed6fb}
-.ribbon{display:inline-block;background:linear-gradient(180deg,#ffc9db,#ff9fbf);color:var(--red2);font-weight:700;padding:6px 18px;border-radius:999px;box-shadow:0 3px 0 #f07aa0;font-size:15px}
+.ribbon{display:inline-block;background:linear-gradient(180deg,#f6cfe0,#ff9fbf);color:var(--red2);font-weight:700;padding:6px 18px;border-radius:999px;box-shadow:0 3px 0 #f07aa0;font-size:15px}
 .lead{margin:10px auto 0;max-width:30ch;font-weight:500;color:var(--ink)}
 .hero{width:100%;max-width:none;margin:10px 0 0;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 6px 18px rgba(201,21,58,.12)}
 .hero.sm{width:86%;margin:6px auto 0}
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;min-height:56px;margin-top:auto;border:0;border-radius:999px;background:linear-gradient(180deg,#ff4d70,var(--red2));color:#fff;font:800 21px/1 "Baloo 2",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.3px;box-shadow:0 5px 0 #9e0f2e,0 10px 24px rgba(201,21,58,.35);cursor:pointer;transition:transform .1s,box-shadow .1s,opacity .2s}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9e0f2e}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;min-height:56px;margin-top:auto;border:0;border-radius:999px;background:linear-gradient(180deg,#df6279,var(--red2));color:#fff;font:800 21px/1 "Baloo 2",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.3px;box-shadow:0 5px 0 #a02240,0 10px 24px rgba(201,21,58,.35);cursor:pointer;transition:transform .1s,box-shadow .1s,opacity .2s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a02240}
 .btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .btn.busy{opacity:.7;pointer-events:none}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
@@ -65,9 +65,9 @@ main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;paddi
     <path d="M0 4 Q115 22 230 4 Q345 22 460 4" fill="none" stroke="#f3a3c0" stroke-width="1.5"/>
     <g id="flags"></g>
   </svg>
-  <svg class="deco spark" style="top:150px;right:14px" width="54" height="54" viewBox="-30 -30 60 60" aria-hidden="true"><g stroke="#ff8fb3" stroke-width="3" stroke-linecap="round" id="fw1"></g></svg>
+  <svg class="deco spark" style="top:150px;right:14px" width="54" height="54" viewBox="-30 -30 60 60" aria-hidden="true"><g stroke="#f8a9cc" stroke-width="3" stroke-linecap="round" id="fw1"></g></svg>
   <svg class="deco spark" style="top:300px;left:10px;animation-delay:1.2s" width="44" height="44" viewBox="-30 -30 60 60" aria-hidden="true"><g stroke="#8fd0f6" stroke-width="3" stroke-linecap="round" id="fw2"></g></svg>
-  <svg class="deco" style="top:250px;right:-14px" width="58" height="58" viewBox="0 0 40 40" aria-hidden="true"><defs><pattern id="ar" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ff7a9c"/><rect width="4" height="4" fill="#e8284e"/><rect x="4" y="4" width="4" height="4" fill="#e8284e"/></pattern></defs><circle cx="20" cy="20" r="19" fill="url(#ar)"/></svg>
+  <svg class="deco" style="top:250px;right:-14px" width="58" height="58" viewBox="0 0 40 40" aria-hidden="true"><defs><pattern id="ar" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ff7a9c"/><rect width="4" height="4" fill="#d24760"/><rect x="4" y="4" width="4" height="4" fill="#d24760"/></pattern></defs><circle cx="20" cy="20" r="19" fill="url(#ar)"/></svg>
 
   <main>
 
@@ -128,13 +128,13 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .opt b{font-weight:800}
 .opt span{flex:1}
 .opt .tick{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:15px;opacity:0}
-.opt.right{background:linear-gradient(180deg,#ff4d70,var(--red2));color:#fff;border-color:#ff99b2}
+.opt.right{background:linear-gradient(180deg,#df6279,var(--red2));color:#fff;border-color:#ff99b2}
 .opt.right .tick{opacity:1;background:#fff;color:var(--red)}
 .opt.wrong{background:#ececf1;color:#8a8a99;box-shadow:0 3px 0 #d4d4dc;animation:shake .35s}
 .opt.wrong .tick{opacity:1;background:#8a8a99;color:#fff}
 .opt[disabled]{cursor:default}
 .fb{min-height:40px;margin-top:12px}
-.fb .ok{display:inline-block;background:#fff3c4;color:var(--red);font:800 20px/1 "Baloo 2",system-ui,sans-serif;padding:8px 18px 6px;border-radius:999px;font-style:italic;animation:in .3s}
+.fb .ok{display:inline-block;background:#fdf0c0;color:var(--red);font:800 20px/1 "Baloo 2",system-ui,sans-serif;padding:8px 18px 6px;border-radius:999px;font-style:italic;animation:in .3s}
 .fb .no{display:inline-block;color:#8a4363;font-weight:600;font-size:14px;animation:in .3s}
 </style>
 
@@ -147,11 +147,10 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
   <div class="opts" id="opts" role="group" aria-label="Các đáp án"></div>
   <div class="fb" id="fb" aria-live="polite"></div>
   <button class="btn" id="nextBtn" disabled>Câu tiếp theo <i>➜</i></button>
-  <div class="note">Câu 4 và 5 là câu hỏi mẫu, client gửi nội dung thật sau.</div>
 </section>
 
 <style>
-.done-chip{margin-top:44px;background:var(--red);color:#fff;box-shadow:0 3px 0 #9e0f2e}
+.done-chip{margin-top:44px;background:var(--red);color:#fff;box-shadow:0 3px 0 #a02240}
 .pass{position:relative;width:100%;margin-top:16px;background:#fff;border-radius:22px;padding:18px 16px;border:3px dashed var(--pink2);box-shadow:0 6px 0 var(--pink2);overflow:hidden}
 .pass::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);background-size:250% 100%;animation:shine 2.4s linear infinite;pointer-events:none}
 @keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
@@ -200,7 +199,7 @@ canvas#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:
 .pl .ph{font:800 24px/1 "Baloo 2",system-ui,sans-serif;color:var(--ink)}
 .pl dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 0;font-size:14px}
 .pl dt{color:#8a4363}.pl dd{margin:0;font-weight:600}
-.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:#fff1c9;color:#8a5a00;white-space:nowrap}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:#fdf0c0;color:#8a5a00;white-space:nowrap}
 .tag.y{background:#e2f6ea;color:#137a43}.tag.g{background:#eee;color:#666}
 .mode{margin-top:auto;padding-top:16px;font-size:12px;color:#a2557a}
 </style>
@@ -295,12 +294,12 @@ $("modeNote").textContent=API_URL?"Đang kết nối Google Sheet":"Chế độ 
 async function busy(btn,fn){btn.classList.add("busy");const t=btn.innerHTML;btn.innerHTML="Đang xử lý…";try{return await fn()}finally{btn.classList.remove("busy");btn.innerHTML=t}}
 
 // ---------- decor ----------
-const cols=["#ff8fb3","#b9a7f2","#8fd0f6","#ffc2d6","#ff6f95"];
+const cols=["#f8a9cc","#b9a7f2","#8fd0f6","#f6cfe0","#ff6f95"];
 $("flags").innerHTML=Array.from({length:16},(_,i)=>{const x=i*29+6,y=4+Math.sin((i%8)/8*Math.PI)*14;return `<path d="M${x} ${y} l18 0 l-9 18z" fill="${cols[i%5]}"/>`}).join("");
 const burst=n=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return `<line x1="${Math.cos(a)*9}" y1="${Math.sin(a)*9}" x2="${Math.cos(a)*24}" y2="${Math.sin(a)*24}"/>`}).join("");
 $("fw1").innerHTML=burst(12);$("fw2").innerHTML=burst(10);
-const wc=["#e8284e","#ffc2d6","#39a6e6","#fff3c4","#ff8fb3","#cbe9fb"];
-$("wheelSvg").innerHTML=wc.map((c,i)=>{const a0=i/6*Math.PI*2,a1=(i+1)/6*Math.PI*2;return `<path d="M0 0 L${30*Math.cos(a0)} ${30*Math.sin(a0)} A30 30 0 0 1 ${30*Math.cos(a1)} ${30*Math.sin(a1)}Z" fill="${c}"/>`}).join("")+'<circle r="30" fill="none" stroke="#c9153a" stroke-width="3"/><circle r="6" fill="#fff" stroke="#c9153a" stroke-width="3"/>';
+const wc=["#d24760","#f6cfe0","#6fb0f5","#fdf0c0","#f8a9cc","#cbe9fb"];
+$("wheelSvg").innerHTML=wc.map((c,i)=>{const a0=i/6*Math.PI*2,a1=(i+1)/6*Math.PI*2;return `<path d="M0 0 L${30*Math.cos(a0)} ${30*Math.sin(a0)} A30 30 0 0 1 ${30*Math.cos(a1)} ${30*Math.sin(a1)}Z" fill="${c}"/>`}).join("")+'<circle r="30" fill="none" stroke="#b02744" stroke-width="3"/><circle r="6" fill="#fff" stroke="#b02744" stroke-width="3"/>';
 
 // ---------- nav ----------
 let cur="start";
@@ -416,7 +415,7 @@ function confetti(){
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   const cv=$("confetti"),r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;
   cv.width=r.width*dpr;cv.height=r.height*dpr;const c=cv.getContext("2d");c.scale(dpr,dpr);
-  const pc=["#e8284e","#39a6e6","#ffc2d6","#ffd34d","#b9a7f2","#ff8fb3"];
+  const pc=["#d24760","#6fb0f5","#f6cfe0","#ffd34d","#b9a7f2","#f8a9cc"];
   const P=Array.from({length:140},()=>({x:r.width/2+(Math.random()-.5)*60,y:r.height*.3,vx:(Math.random()-.5)*11,vy:-Math.random()*12-4,s:5+Math.random()*6,rot:Math.random()*6,vr:(Math.random()-.5)*.3,col:pc[Math.floor(Math.random()*pc.length)]}));
   let f=0;
   (function step(){
