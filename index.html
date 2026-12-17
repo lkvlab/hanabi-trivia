@@ -75,7 +75,7 @@ main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;paddi
 <section class="screen on" id="s-start">
   <div style="margin-top:44px" class="chip"><b>12.12</b> AEON MALL TÂN PHÚ</div>
   <h1 class="title display"><span class="t1">Giải đố cùng</span><span class="t2">Hanabi</span></h1>
-  <p class="lead">Tham gia ngay để nhận lượt quay vòng quay may mắn tại booth Hanabi.</p>
+  <p class="lead">Tham gia ngay để nhận lượt quay vòng quay may mắn tại booth Hanabi</p>
   <img class="hero" src="hero.webp" alt="Hanabi Collection - Bright every day">
   <button class="btn" data-go="phone">Tham gia ngay <i>➜</i></button>
 </section>
@@ -164,7 +164,6 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .pass.used .claimed{display:block}
 .pass.used{border-color:#9fdcb9;box-shadow:0 6px 0 #9fdcb9}
 .pass.used .wheel{animation:none;opacity:.4}
-.staffLink{margin-top:12px;background:none;border:0;color:#a2557a;text-decoration:underline;font-size:13px;cursor:pointer;min-height:44px}
 canvas#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 </style>
 
@@ -183,7 +182,6 @@ canvas#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:
     <div class="claimed">✓ Chúc mừng bạn đã nhận quà từ Inochi Hanabi</div>
   </div>
   <div style="font-weight:600;font-size:14px;margin-top:22px">Cảm ơn bạn đã tham gia trò chơi</div>
-  <button class="staffLink" id="staffBtn">Dành cho nhân viên: xác nhận đã quay</button>
 </section>
 
 <style>
@@ -391,7 +389,6 @@ function showWin(p){
   $("code").textContent=p.code;
   $("maskPhone").textContent=String(p.phone).slice(0,3)+"•• ••• "+String(p.phone).slice(-3);
   $("pass").classList.toggle("used",p.status==="claimed");
-  $("staffBtn").style.display=p.status==="claimed"?"none":"";
   clearInterval(clockT);const tick=()=>$("clock").textContent=new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",second:"2-digit"});tick();clockT=setInterval(tick,1000);
   go("win");
 }
@@ -408,7 +405,6 @@ async function openClaim(code,cb,prefill){
   $("gift").focus();
 }
 const closePin=()=>$("modal").classList.remove("on");
-$("staffBtn").addEventListener("click",()=>openClaim(winCode,showWin));
 $("mCancel").addEventListener("click",closePin);
 $("pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("mOk").click()});
 $("mOk").addEventListener("click",async()=>{
