@@ -62,9 +62,12 @@ main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;paddi
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .chip{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--red);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;box-shadow:0 2px 0 var(--pink2)}
 .chip b{background:var(--red);color:#fff;border-radius:6px;padding:1px 6px;font-size:11px}
-.title{margin:14px 0 6px;font-weight:800;font-size:clamp(38px,11vw,50px);text-transform:uppercase}
+.title{margin:12px 0 6px;font-weight:800;font-size:clamp(40px,11.5vw,54px);text-transform:uppercase;line-height:.94}
+.t1{color:var(--red);font-size:.5em;letter-spacing:.15em;display:flex!important;align-items:center;justify-content:center;gap:9px;margin-bottom:8px}
+.t1::before,.t1::after{content:"";height:2px;width:clamp(18px,7vw,38px);background:currentColor;opacity:.4;border-radius:2px}
+.t2{letter-spacing:.015em}
 .title span{display:block;filter:drop-shadow(0 2px 0 rgba(192,22,47,.18))}
-.t1{color:var(--red)}.t2{color:var(--blue)}
+.t2{color:var(--blue)}
 .ribbon{display:inline-block;background:linear-gradient(180deg,#fdcbe3,#ff9fbf);color:var(--red2);font-weight:700;padding:6px 18px;border-radius:999px;box-shadow:0 3px 0 #f07aa0;font-size:15px}
 .lead{margin:10px auto 0;max-width:30ch;font-weight:500;color:var(--ink)}
 .hero{width:calc(100% + 40px);max-width:none;margin:14px -20px 0;aspect-ratio:16/9;object-fit:cover;display:block}
@@ -419,7 +422,7 @@ $("opts").addEventListener("click",async e=>{
   }
   b.classList.add("right");opts.forEach(x=>x.disabled=true);
   $("fb").innerHTML='<span class="ok">Chính xác!</span>';
-  if(r.done){nextPayload={done:true,player:r.player}}else{nextPayload={done:false,question:r.question}}
+  if(r.done){if(r.ftoken)game("finish",{token:r.ftoken});nextPayload={done:true,player:r.player}}else{nextPayload={done:false,question:r.question}}
   $("nextBtn").disabled=false;
 });
 let nextPayload=null;
