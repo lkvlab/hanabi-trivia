@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fdfaea">
+<meta name="theme-color" content="#fcf5e6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,28 +14,33 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <title>Giải đố cùng Hanabi</title>
 <meta name="claude:search" content="Web app mini game trắc nghiệm trên điện thoại cho sự kiện ra mắt bộ sưu tập bình Hanabi của Inochi tại AEON Mall Tân Phú ngày 19–20.12. Khách nhập số điện thoại, trả lời 5 câu hỏi, rồi nhận màn hình chúc mừng để nhân viên trao quà tại booth. Giao diện hồng pastel với cờ dây, pháo hoa và hoa giấy, kèm trang nhân viên tra cứu danh sách khách.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="/ino-display-bold.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/ino-text.woff2" crossorigin>
 <style>
-:root{color-scheme:light;--red:#d24760;--red2:#b02744;--blue:#82c1fd;--blue2:#4a8fd4;--pink:#f6ddea;--pink2:#f8a9cc;--ink:#4a2238;--navy:#3a4f93;--bg:#fbf7de}
+@font-face{font-family:"Ino Display";src:url("/ino-display-bold.woff2") format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"Ino Text";src:url("/ino-text.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Ino Text";src:url("/ino-text-semi.woff2") format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Ino Text";src:url("/ino-text-bold.woff2") format("woff2");font-weight:700 900;font-display:swap}
+:root{color-scheme:light;--red:#ec1d3e;--red2:#c0162f;--blue:#58c0f8;--blue2:#2f9fe0;--pink:#fdcbe3;--pink2:#fda7cf;--lav:#c5cbfd;--ink:#4a2130;--navy:#5257b5;--bg:#fcf5e6}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
-body{background:linear-gradient(180deg,#fdfaea,#f6eccd);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+body{background:linear-gradient(180deg,#fcf5e6,#f7ead2);color:var(--ink);font:16px/1.5 "Ino Text",system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit}
-.display{font-family:"Baloo 2",system-ui,sans-serif;line-height:1}
+.display{font-family:"Ino Display",system-ui,sans-serif;line-height:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.app{position:relative;max-width:460px;min-height:100dvh;margin:0 auto;background:radial-gradient(120% 60% at 50% 0%,#fdfbf0 0%,#fbf7de 52%,#f7e9cf 100%);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 60px rgba(178,39,68,.12)}
+.app{position:relative;max-width:460px;min-height:100dvh;margin:0 auto;background:radial-gradient(120% 60% at 50% 0%,#fdf8ea 0%,#fcf5e6 52%,#f7ead2 100%);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 60px rgba(178,39,68,.12)}
 header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:12px 16px 0}
 .icon{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--navy);cursor:pointer;border-radius:12px}
 .icon:focus-visible{outline:3px solid var(--blue)}
-.logo{font:700 22px/1 "Baloo 2",system-ui,sans-serif;color:var(--navy);border:2.5px solid var(--navy);border-radius:999px;padding:4px 14px 2px;background:#fff;letter-spacing:.5px}
+.logo{display:block;height:34px;width:auto}
 .bunting{position:absolute;top:56px;left:0;right:0;height:40px;z-index:1;pointer-events:none}
+.app::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:0;pointer-events:none;background:url("/pattern-band.webp") bottom center/cover no-repeat;opacity:.5;-webkit-mask-image:linear-gradient(180deg,transparent,#000 55%);mask-image:linear-gradient(180deg,transparent,#000 55%)}
+.app::before{content:"";position:absolute;right:-70px;bottom:120px;width:220px;height:220px;z-index:0;pointer-events:none;background:url("/pattern-dot.webp") center/contain no-repeat;opacity:.35;border-radius:50%}
 .deco{position:absolute;pointer-events:none;z-index:1}
 .spark{animation:pop 2.6s ease-in-out infinite}
 @keyframes pop{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.08);opacity:1}}
@@ -46,27 +51,27 @@ main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;paddi
 .chip{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--red);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;box-shadow:0 2px 0 var(--pink2)}
 .chip b{background:var(--red);color:#fff;border-radius:6px;padding:1px 6px;font-size:11px}
 .title{margin:14px 0 6px;font-weight:800;font-size:clamp(38px,11vw,50px);text-transform:uppercase}
-.title span{display:block;-webkit-text-stroke:7px #fff;paint-order:stroke fill;filter:drop-shadow(0 3px 0 rgba(201,21,58,.25))}
-.t1{color:var(--red)}.t2{color:var(--blue);text-shadow:0 -2px 0 #8ed6fb}
-.ribbon{display:inline-block;background:linear-gradient(180deg,#f6cfe0,#ff9fbf);color:var(--red2);font-weight:700;padding:6px 18px;border-radius:999px;box-shadow:0 3px 0 #f07aa0;font-size:15px}
+.title span{display:block;filter:drop-shadow(0 2px 0 rgba(192,22,47,.18))}
+.t1{color:var(--red)}.t2{color:var(--blue)}
+.ribbon{display:inline-block;background:linear-gradient(180deg,#fdcbe3,#ff9fbf);color:var(--red2);font-weight:700;padding:6px 18px;border-radius:999px;box-shadow:0 3px 0 #f07aa0;font-size:15px}
 .lead{margin:10px auto 0;max-width:30ch;font-weight:500;color:var(--ink)}
 .hero{width:calc(100% + 40px);max-width:none;margin:14px -20px 0;aspect-ratio:16/9;object-fit:cover;display:block}
 .hero.sm{width:86%;margin:6px auto 0}
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;min-height:56px;margin-top:auto;border:0;border-radius:999px;background:linear-gradient(180deg,#df6279,var(--red2));color:#fff;font:800 21px/1 "Baloo 2",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.3px;box-shadow:0 5px 0 #a02240,0 10px 24px rgba(201,21,58,.35);cursor:pointer;transition:transform .1s,box-shadow .1s,opacity .2s}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a02240}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;min-height:56px;margin-top:auto;border:0;border-radius:999px;background:linear-gradient(180deg,#f2425f,var(--red2));color:#fff;font:800 21px/1 "Ino Display",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.3px;box-shadow:0 5px 0 #9e1026,0 10px 24px rgba(201,21,58,.35);cursor:pointer;transition:transform .1s,box-shadow .1s,opacity .2s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9e1026}
 .btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .btn.busy{opacity:.7;pointer-events:none}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .btn i{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-style:normal;font-size:16px}
 .ghost{background:#fff;color:var(--red);box-shadow:0 4px 0 var(--pink2);font-size:17px;min-height:48px;margin-top:12px}
 .ghost:active{box-shadow:0 1px 0 var(--pink2)}
-.note{font-size:12px;color:#a2557a;margin-top:12px}
+.note{font-size:12px;color:#a2556a;margin-top:12px}
 </style>
 
 <div class="app" id="app">
   <header>
     <button class="icon" id="home" aria-label="Về trang đầu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></button>
-    <div class="logo">inochi</div>
+    <img class="logo" src="/logo.svg" alt="inochi">
     <span class="icon" aria-hidden="true"></span>
   </header>
 
@@ -74,8 +79,8 @@ main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;paddi
     <path d="M0 4 Q115 22 230 4 Q345 22 460 4" fill="none" stroke="#f3a3c0" stroke-width="1.5"/>
     <g id="flags"></g>
   </svg>
-  <svg class="deco spark" style="top:150px;right:14px" width="54" height="54" viewBox="-30 -30 60 60" aria-hidden="true"><g stroke="#f8a9cc" stroke-width="3" stroke-linecap="round" id="fw1"></g></svg>
-  <svg class="deco spark" style="top:300px;left:10px;animation-delay:1.2s" width="44" height="44" viewBox="-30 -30 60 60" aria-hidden="true"><g stroke="#8fd0f6" stroke-width="3" stroke-linecap="round" id="fw2"></g></svg>
+  <svg class="deco spark" style="top:150px;right:14px" width="54" height="54" viewBox="-30 -30 60 60" aria-hidden="true"><g stroke="#fda7cf" stroke-width="3" stroke-linecap="round" id="fw1"></g></svg>
+  <svg class="deco spark" style="top:300px;left:10px;animation-delay:1.2s" width="44" height="44" viewBox="-30 -30 60 60" aria-hidden="true"><g stroke="#58c0f8" stroke-width="3" stroke-linecap="round" id="fw2"></g></svg>
   <svg class="deco" style="top:250px;right:-14px" width="58" height="58" viewBox="0 0 40 40" aria-hidden="true"><defs><pattern id="ar" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ff7a9c"/><rect width="4" height="4" fill="#d24760"/><rect x="4" y="4" width="4" height="4" fill="#d24760"/></pattern></defs><circle cx="20" cy="20" r="19" fill="url(#ar)"/></svg>
 
   <main>
@@ -84,15 +89,14 @@ main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;paddi
 <section class="screen on" id="s-start">
   <div style="margin-top:44px" class="chip"><b>19–20.12</b> AEON MALL TÂN PHÚ</div>
   <h1 class="title display"><span class="t1">Giải đố cùng</span><span class="t2">Hanabi</span></h1>
-  <p class="lead">Tham gia ngay để nhận quà từ Inochi tại booth Hanabi</p>
   <img class="hero" src="hero.webp" alt="Hanabi Collection - Bright every day">
   <button class="btn" data-go="phone">Tham gia ngay <i>➜</i></button>
 </section>
 
 <style>
 .card{width:100%;background:rgba(255,255,255,.88);border-radius:24px;padding:20px 18px;box-shadow:0 4px 0 var(--pink2),0 14px 30px rgba(201,21,58,.1);text-align:left}
-.card h2{margin:0 0 4px;font:800 24px/1.1 "Baloo 2",system-ui,sans-serif;color:var(--red)}
-.card p{margin:0 0 14px;font-size:14px;color:#8a4363}
+.card h2{margin:0 0 4px;font:800 24px/1.1 "Ino Display",system-ui,sans-serif;color:var(--red)}
+.card p{margin:0 0 14px;font-size:14px;color:#8a4356}
 label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .field{display:flex;align-items:center;border:2px solid var(--pink2);border-radius:16px;background:#fff;overflow:hidden;transition:border-color .2s}
 .field:focus-within{border-color:var(--red)}
@@ -101,7 +105,7 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .cc{padding:0 12px;font-weight:700;color:var(--navy);border-right:2px solid var(--pink);align-self:stretch;display:grid;place-items:center}
 .field input{flex:1;border:0;outline:0;padding:14px 16px;font-size:20px;font-weight:600;letter-spacing:1px;color:var(--ink);background:none}
 .msg{min-height:20px;font-size:13px;color:#d32f2f;margin-top:6px}
-.msg.soft{color:#8a4363}
+.msg.soft{color:#8a4356}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#7a3a57;cursor:pointer;margin-top:4px}
 .chk input{width:22px;height:22px;accent-color:var(--red);flex:none;margin:0}
 </style>
@@ -128,7 +132,7 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .dot.cur{background:var(--blue);box-shadow:none}
 .qno{margin-top:44px}
 .qtitle{margin:8px 0 0;font-size:clamp(32px,9vw,40px)}
-.badge{display:inline-block;margin-top:-4px;background:linear-gradient(180deg,#ffc0d4,#ff8db0);color:#fff;font:800 18px/1 "Baloo 2",system-ui,sans-serif;padding:7px 20px 5px;border-radius:8px;box-shadow:0 3px 0 #e6648e;-webkit-text-stroke:0}
+.badge{display:inline-block;margin-top:-4px;background:linear-gradient(180deg,#ffc0d4,#ff8db0);color:#fff;font:800 18px/1 "Ino Display",system-ui,sans-serif;padding:7px 20px 5px;border-radius:8px;box-shadow:0 3px 0 #e6648e;-webkit-text-stroke:0}
 .qbox{width:100%;margin-top:14px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 4px 0 var(--pink2);font-weight:700;font-size:19px;line-height:1.35;color:var(--red2)}
 .opts{width:100%;display:grid;gap:10px;margin-top:14px}
 .opt{display:flex;align-items:center;gap:10px;min-height:54px;width:100%;text-align:left;border:2px solid #fff;border-radius:999px;background:rgba(255,255,255,.9);color:var(--red2);font-weight:600;font-size:16px;padding:8px 14px 8px 18px;cursor:pointer;box-shadow:0 3px 0 var(--pink2);transition:transform .1s,background .2s,color .2s}
@@ -136,15 +140,15 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .opt b{font-weight:800}
 .opt span{flex:1}
 .opt .tick{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:15px;opacity:0}
-.opt.right{background:linear-gradient(180deg,#df6279,var(--red2));color:#fff;border-color:#ff99b2}
+.opt.right{background:linear-gradient(180deg,#f2425f,var(--red2));color:#fff;border-color:#ff99b2}
 .opt.right .tick{opacity:1;background:#fff;color:var(--red)}
 .opt.wrong{background:#ececf1;color:#8a8a99;box-shadow:0 3px 0 #d4d4dc;animation:shake .35s}
 .opt.wrong .tick{opacity:1;background:#8a8a99;color:#fff}
 .opt[disabled]{cursor:default}
 .opt.wait{opacity:.65;pointer-events:none}
 .fb{min-height:40px;margin-top:12px}
-.fb .ok{display:inline-block;background:#fdf0c0;color:var(--red);font:800 20px/1 "Baloo 2",system-ui,sans-serif;padding:8px 18px 6px;border-radius:999px;font-style:italic;animation:in .3s}
-.fb .no{display:inline-block;color:#8a4363;font-weight:600;font-size:14px;animation:in .3s}
+.fb .ok{display:inline-block;background:#fdeec7;color:var(--red);font:800 20px/1 "Ino Display",system-ui,sans-serif;padding:8px 18px 6px;border-radius:999px;font-style:italic;animation:in .3s}
+.fb .no{display:inline-block;color:#8a4356;font-weight:600;font-size:14px;animation:in .3s}
 </style>
 
 <!-- 3. Quiz -->
@@ -158,11 +162,11 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 </section>
 
 <style>
-.done-chip{margin-top:44px;background:var(--red);color:#fff;box-shadow:0 3px 0 #a02240}
+.done-chip{margin-top:44px;background:var(--red);color:#fff;box-shadow:0 3px 0 #9e1026}
 .pass{position:relative;width:100%;margin-top:16px;background:#fff;border-radius:22px;padding:18px 16px;border:3px dashed var(--pink2);box-shadow:0 6px 0 var(--pink2);overflow:hidden}
 .pass::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.3) 50%,transparent 65%);background-size:250% 100%;animation:shine 3.2s linear infinite;pointer-events:none;z-index:1}
 @keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
-.pass h2{margin:0;font:800 22px/1.1 "Baloo 2",system-ui,sans-serif;color:var(--red);text-transform:uppercase}
+.pass h2{margin:0;font:800 22px/1.1 "Ino Display",system-ui,sans-serif;color:var(--red);text-transform:uppercase}
 .pass .gift{width:112px;height:112px;margin:2px auto 6px;display:block;animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
 .pass .gift .lid{transform-origin:50% 72%;animation:lid 2.6s ease-in-out infinite}
@@ -171,15 +175,15 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .pass .gift .spark:nth-of-type(2){animation-delay:.45s}
 .pass .gift .spark:nth-of-type(3){animation-delay:.9s}
 @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
-.winline{margin:4px 0 0;font:800 clamp(20px,5.2vw,25px)/1.3 "Baloo 2",system-ui,sans-serif;color:var(--red2);text-transform:none!important;letter-spacing:.2px;position:relative;z-index:2}
+.winline{margin:4px 0 0;font:800 clamp(20px,5.2vw,25px)/1.3 "Ino Display",system-ui,sans-serif;color:var(--red2);text-transform:none!important;letter-spacing:.2px;position:relative;z-index:2}
 .winline span{display:inline-block;opacity:0;transform:translateY(12px);animation:riseIn .5s cubic-bezier(.2,.9,.3,1.4) forwards}
 .winline .hl{position:relative;color:var(--navy);white-space:nowrap}
 .winline .hl::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:6px;border-radius:6px;background:var(--pink2);opacity:.6;z-index:-1;transform:scaleX(0);transform-origin:left;animation:swipe .55s ease .9s forwards}
 @keyframes riseIn{to{opacity:1;transform:none}}
 @keyframes swipe{to{transform:scaleX(1)}}
-.winsub{margin-top:9px;font-size:14px;color:#8a4363}
-.code{font:800 34px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:3px;color:var(--navy);margin-top:6px}
-.meta{display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:2px dashed var(--pink);font-size:13px;color:#8a4363;text-align:left}
+.winsub{margin-top:9px;font-size:14px;color:#8a4356}
+.code{font:800 34px/1 "Ino Display",system-ui,sans-serif;letter-spacing:3px;color:var(--navy);margin-top:6px}
+.meta{display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:2px dashed var(--pink);font-size:13px;color:#8a4356;text-align:left}
 .meta b{display:block;color:var(--ink);font-size:15px}
 .live{display:inline-flex;align-items:center;gap:6px}
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#1fbf6a;animation:pop 1s infinite}
@@ -192,21 +196,21 @@ canvas#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:
 
 <!-- 4. Congrats -->
 <section class="screen" id="s-win">
-  <h1 class="title display" style="margin-top:52px;font-size:clamp(27px,7.4vw,34px)"><span class="t1">Hanabi chúc mừng</span><span class="t2">bạn</span></h1>
+  <h1 class="title display" style="margin-top:52px;font-size:clamp(27px,7.4vw,34px)"><span class="t1">Chúc mừng</span><span class="t2">bạn</span></h1>
   <div class="pass" id="pass">
     <svg class="gift" viewBox="0 0 120 120" aria-hidden="true">
-      <g class="spark" fill="#ffd34d"><path d="M16 26l2.6 6.4 6.4 2.6-6.4 2.6L16 44l-2.6-6.4L7 35l6.4-2.6z"/></g>
-      <g class="spark" fill="#6fb0f5"><path d="M104 30l2.2 5.4 5.4 2.2-5.4 2.2L104 45l-2.2-5.2-5.4-2.2 5.4-2.2z"/></g>
-      <g class="spark" fill="#f8a9cc"><path d="M100 76l1.9 4.6 4.6 1.9-4.6 1.9L100 89l-1.9-4.6-4.6-1.9 4.6-1.9z"/></g>
+      <g class="spark" fill="#fdd35a"><path d="M16 26l2.6 6.4 6.4 2.6-6.4 2.6L16 44l-2.6-6.4L7 35l6.4-2.6z"/></g>
+      <g class="spark" fill="#58c0f8"><path d="M104 30l2.2 5.4 5.4 2.2-5.4 2.2L104 45l-2.2-5.2-5.4-2.2 5.4-2.2z"/></g>
+      <g class="spark" fill="#fda7cf"><path d="M100 76l1.9 4.6 4.6 1.9-4.6 1.9L100 89l-1.9-4.6-4.6-1.9 4.6-1.9z"/></g>
       <rect x="24" y="56" width="72" height="48" rx="8" fill="#d24760"/>
       <rect x="24" y="56" width="72" height="48" rx="8" fill="none" stroke="#b02744" stroke-width="3"/>
-      <rect x="52" y="56" width="16" height="48" fill="#fdf0c0"/>
+      <rect x="52" y="56" width="16" height="48" fill="#fdeec7"/>
       <g class="lid">
-        <rect x="18" y="40" width="84" height="20" rx="7" fill="#df6279" stroke="#b02744" stroke-width="3"/>
-        <rect x="52" y="40" width="16" height="20" fill="#fdf0c0"/>
-        <path d="M60 40c-10-2-18-8-16-15 2-6 11-5 14 1 2 4 2 9 2 14z" fill="#6fb0f5" stroke="#4a8fd4" stroke-width="2.5"/>
-        <path d="M60 40c10-2 18-8 16-15-2-6-11-5-14 1-2 4-2 9-2 14z" fill="#82c1fd" stroke="#4a8fd4" stroke-width="2.5"/>
-        <circle cx="60" cy="38" r="5" fill="#fdf0c0" stroke="#b02744" stroke-width="2.5"/>
+        <rect x="18" y="40" width="84" height="20" rx="7" fill="#f2425f" stroke="#b02744" stroke-width="3"/>
+        <rect x="52" y="40" width="16" height="20" fill="#fdeec7"/>
+        <path d="M60 40c-10-2-18-8-16-15 2-6 11-5 14 1 2 4 2 9 2 14z" fill="#58c0f8" stroke="#2f9fe0" stroke-width="2.5"/>
+        <path d="M60 40c10-2 18-8 16-15-2-6-11-5-14 1-2 4-2 9-2 14z" fill="#58c0f8" stroke="#2f9fe0" stroke-width="2.5"/>
+        <circle cx="60" cy="38" r="5" fill="#fdeec7" stroke="#b02744" stroke-width="2.5"/>
       </g>
     </svg>
     <h2 class="winline" id="winline"></h2>
@@ -229,19 +233,19 @@ canvas#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:
 .res{width:100%;margin-top:14px}
 .pl{background:#fff;border-radius:18px;padding:16px;box-shadow:0 3px 0 var(--pink2);text-align:left}
 .pl .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.pl .ph{font:800 24px/1 "Baloo 2",system-ui,sans-serif;color:var(--ink)}
+.pl .ph{font:800 24px/1 "Ino Display",system-ui,sans-serif;color:var(--ink)}
 .pl dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 0;font-size:14px}
-.pl dt{color:#8a4363}.pl dd{margin:0;font-weight:600}
-.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:#fdf0c0;color:#8a5a00;white-space:nowrap}
-.sum{margin-top:10px;font:500 13px/1.45 "Be Vietnam Pro",system-ui,sans-serif;color:#8a4363}
+.pl dt{color:#8a4356}.pl dd{margin:0;font-weight:600}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:#fdeec7;color:#8a5a00;white-space:nowrap}
+.sum{margin-top:10px;font:500 13px/1.45 "Ino Text",system-ui,sans-serif;color:#8a4356}
 .row{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:8px;box-shadow:0 2px 0 var(--pink2);text-align:left;display:flex;align-items:center;gap:10px}
-.row .ph{font:700 18px/1.3 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.2px;color:var(--ink);flex:1}
-.row .sub{display:block;font:400 13px/1.45 "Be Vietnam Pro",system-ui,sans-serif;color:#8a4363;margin-top:3px}
+.row .ph{font:700 18px/1.3 "Ino Text",system-ui,sans-serif;letter-spacing:.2px;color:var(--ink);flex:1}
+.row .sub{display:block;font:400 13px/1.45 "Ino Text",system-ui,sans-serif;color:#8a4356;margin-top:3px}
 .row .mini{border:0;border-radius:99px;padding:8px 14px;font:700 13px/1 inherit;color:#fff;background:var(--red);cursor:pointer}
 .row .mini:active{transform:translateY(1px)}
-.empty{text-align:center;color:#8a4363;font:400 14px/1.5 "Be Vietnam Pro",system-ui,sans-serif;padding:18px 0}
+.empty{text-align:center;color:#8a4356;font:400 14px/1.5 "Ino Text",system-ui,sans-serif;padding:18px 0}
 .tag.y{background:#e2f6ea;color:#137a43}.tag.g{background:#eee;color:#666}
-.mode{margin-top:auto;padding-top:16px;font-size:12px;color:#a2557a}
+.mode{margin-top:auto;padding-top:16px;font-size:12px;color:#a2556a}
 </style>
 
 <!-- 5. Staff -->
@@ -271,8 +275,8 @@ canvas#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:
 .modal{position:absolute;inset:0;z-index:10;background:rgba(90,22,48,.45);display:none;align-items:center;justify-content:center;padding:24px}
 .modal.on{display:flex}
 .sheet{width:100%;max-width:340px;background:#fff;border-radius:24px;padding:22px 18px;text-align:center;animation:in .25s}
-.sheet h3{margin:0 0 6px;font:800 24px/1.1 "Baloo 2",system-ui,sans-serif;color:var(--red)}
-.sheet p{margin:0 0 12px;font-size:14px;color:#8a4363}
+.sheet h3{margin:0 0 6px;font:800 24px/1.1 "Ino Display",system-ui,sans-serif;color:var(--red)}
+.sheet p{margin:0 0 12px;font-size:14px;color:#8a4356}
 .pin{width:100%;text-align:center;font-size:26px;letter-spacing:10px;border:2px solid var(--pink2);border-radius:14px;padding:10px;outline:0}
 .pin:focus{border-color:var(--red)}
 .row2{display:flex;gap:10px;margin-top:14px}
@@ -316,7 +320,7 @@ const staffApi=(action,data)=>call("staff",Object.assign({action,token:staffToke
 async function busy(btn,fn){btn.classList.add("busy");const t=btn.innerHTML;btn.innerHTML="Đang xử lý…";try{return await fn()}finally{btn.classList.remove("busy");btn.innerHTML=t}}
 
 // ---------- decor ----------
-const cols=["#f8a9cc","#b9a7f2","#8fd0f6","#f6cfe0","#ff6f95"];
+const cols=["#fda7cf","#c5cbfd","#58c0f8","#fdcbe3","#ec1d3e"];
 $("flags").innerHTML=Array.from({length:16},(_,i)=>{const x=i*29+6,y=4+Math.sin((i%8)/8*Math.PI)*14;return `<path d="M${x} ${y} l18 0 l-9 18z" fill="${cols[i%5]}"/>`}).join("");
 const fwBurst=n=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return `<line x1="${Math.cos(a)*9}" y1="${Math.sin(a)*9}" x2="${Math.cos(a)*24}" y2="${Math.sin(a)*24}"/>`}).join("");
 $("fw1").innerHTML=fwBurst(12);$("fw2").innerHTML=fwBurst(10);
@@ -488,7 +492,7 @@ function confetti(){
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   const cv=$("confetti"),r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;
   cv.width=r.width*dpr;cv.height=r.height*dpr;const c=cv.getContext("2d");c.scale(dpr,dpr);
-  const pc=["#d24760","#6fb0f5","#f6cfe0","#ffd34d","#b9a7f2","#f8a9cc"];
+  const pc=["#d24760","#58c0f8","#fdcbe3","#fdd35a","#c5cbfd","#fda7cf"];
   const P=Array.from({length:140},()=>({x:r.width/2+(Math.random()-.5)*60,y:r.height*.3,vx:(Math.random()-.5)*11,vy:-Math.random()*12-4,s:5+Math.random()*6,rot:Math.random()*6,vr:(Math.random()-.5)*.3,col:pc[Math.floor(Math.random()*pc.length)]}));
   let f=0;
   (function step(){
