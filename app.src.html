@@ -40,7 +40,6 @@ header{position:relative;z-index:3;display:flex;align-items:center;justify-conte
 .logo{display:block;height:34px;width:auto}
 .bunting{position:absolute;top:56px;left:0;right:0;height:40px;z-index:1;pointer-events:none}
 .app::after{content:"";position:absolute;left:0;right:0;bottom:0;height:170px;z-index:0;pointer-events:none;background:url("/pattern-band.webp") bottom center/cover no-repeat;opacity:.62;-webkit-mask-image:linear-gradient(180deg,transparent,#000 55%);mask-image:linear-gradient(180deg,transparent,#000 55%)}
-.deco2 .rib{position:absolute;left:0;right:0;bottom:120px;height:44px;background:url("/pattern-ribbon.webp") center/auto 100% repeat-x;opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 .deco2 .fwb{position:absolute;width:54px;height:54px;fill:none;stroke-width:2.4;stroke-linecap:round;opacity:.75}
 .deco2 .fwb.a{left:14px;bottom:196px;stroke:var(--red)}
 .deco2 .fwb.b{right:16px;bottom:232px;stroke:var(--blue)}
@@ -60,25 +59,24 @@ main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;paddi
 .screen{display:none;flex:1;flex-direction:column;align-items:center;text-align:center;animation:in .45s ease}
 .screen.on{display:flex}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--red);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;box-shadow:0 2px 0 var(--pink2)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--red);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--pink2)}
 .chip b{background:var(--red);color:#fff;border-radius:6px;padding:1px 6px;font-size:11px}
 .title{margin:12px 0 6px;font-weight:800;font-size:clamp(40px,11.5vw,54px);text-transform:uppercase;line-height:.94}
 .t1{color:var(--red);font-size:.5em;letter-spacing:.15em;display:flex!important;align-items:center;justify-content:center;gap:9px;margin-bottom:8px}
-.t1::before,.t1::after{content:"";height:2px;width:clamp(18px,7vw,38px);background:currentColor;opacity:.4;border-radius:2px}
 .t2{letter-spacing:.015em}
-.title span{display:block;filter:drop-shadow(0 2px 0 rgba(192,22,47,.18))}
+.title span{display:block}
 .t2{color:var(--blue)}
 .ribbon{display:inline-block;background:linear-gradient(180deg,#fdcbe3,#ff9fbf);color:var(--red2);font-weight:700;padding:6px 18px;border-radius:999px;box-shadow:0 3px 0 #f07aa0;font-size:15px}
 .lead{margin:10px auto 0;max-width:30ch;font-weight:500;color:var(--ink)}
 .hero{width:calc(100% + 40px);max-width:none;margin:14px -20px 0;aspect-ratio:16/9;object-fit:cover;display:block}
 .hero.sm{width:86%;margin:6px auto 0}
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;min-height:56px;margin-top:auto;border:0;border-radius:999px;background:linear-gradient(180deg,#f2425f,var(--red2));color:#fff;font:800 21px/1 "Ino Display",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.3px;box-shadow:0 5px 0 #9e1026,0 10px 24px rgba(201,21,58,.35);cursor:pointer;transition:transform .1s,box-shadow .1s,opacity .2s}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9e1026}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:280px;min-height:48px;margin-top:18px;margin-bottom:auto;border:0;border-radius:999px;background:var(--red);color:#fff;font:800 18px/1 "Ino Display",system-ui,sans-serif;letter-spacing:.3px;box-shadow:none;cursor:pointer;transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.97)}
 .btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .btn.busy{opacity:.7;pointer-events:none}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
-.btn i{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-style:normal;font-size:16px}
-.ghost{background:#fff;color:var(--red);box-shadow:0 4px 0 var(--pink2);font-size:17px;min-height:48px;margin-top:12px}
+.btn i{width:23px;height:23px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-style:normal;font-size:14px}
+.ghost{background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--pink2);font-size:16px;min-height:44px;margin-top:12px}
 .ghost:active{box-shadow:0 1px 0 var(--pink2)}
 .note{font-size:12px;color:#a2556a;margin-top:12px}
 </style>
@@ -90,7 +88,7 @@ main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;paddi
     <span class="icon" aria-hidden="true"></span>
   </header>
 
-  <div class="deco2" aria-hidden="true"><span class="rib"></span><i class="lz x1"></i><i class="lz x2"></i><i class="lz x3"></i><svg class="fwb a" viewBox="0 0 54 54"><line x1="37.0" y1="27.0" x2="51.0" y2="27.0"/><line x1="35.1" y1="32.9" x2="46.4" y2="41.1"/><line x1="30.1" y1="36.5" x2="34.4" y2="49.8"/><line x1="23.9" y1="36.5" x2="19.6" y2="49.8"/><line x1="18.9" y1="32.9" x2="7.6" y2="41.1"/><line x1="17.0" y1="27.0" x2="3.0" y2="27.0"/><line x1="18.9" y1="21.1" x2="7.6" y2="12.9"/><line x1="23.9" y1="17.5" x2="19.6" y2="4.2"/><line x1="30.1" y1="17.5" x2="34.4" y2="4.2"/><line x1="35.1" y1="21.1" x2="46.4" y2="12.9"/></svg><svg class="fwb b" viewBox="0 0 54 54"><line x1="36.0" y1="27.0" x2="49.0" y2="27.0"/><line x1="33.4" y1="33.4" x2="42.6" y2="42.6"/><line x1="27.0" y1="36.0" x2="27.0" y2="49.0"/><line x1="20.6" y1="33.4" x2="11.4" y2="42.6"/><line x1="18.0" y1="27.0" x2="5.0" y2="27.0"/><line x1="20.6" y1="20.6" x2="11.4" y2="11.4"/><line x1="27.0" y1="18.0" x2="27.0" y2="5.0"/><line x1="33.4" y1="20.6" x2="42.6" y2="11.4"/></svg><svg class="fwb c" viewBox="0 0 54 54"><line x1="35.0" y1="27.0" x2="47.0" y2="27.0"/><line x1="32.7" y1="32.7" x2="41.1" y2="41.1"/><line x1="27.0" y1="35.0" x2="27.0" y2="47.0"/><line x1="21.3" y1="32.7" x2="12.9" y2="41.1"/><line x1="19.0" y1="27.0" x2="7.0" y2="27.0"/><line x1="21.3" y1="21.3" x2="12.9" y2="12.9"/><line x1="27.0" y1="19.0" x2="27.0" y2="7.0"/><line x1="32.7" y1="21.3" x2="41.1" y2="12.9"/></svg></div>
+  <div class="deco2" aria-hidden="true"><i class="lz x1"></i><i class="lz x2"></i><i class="lz x3"></i><svg class="fwb a" viewBox="0 0 54 54"><line x1="37.0" y1="27.0" x2="51.0" y2="27.0"/><line x1="35.1" y1="32.9" x2="46.4" y2="41.1"/><line x1="30.1" y1="36.5" x2="34.4" y2="49.8"/><line x1="23.9" y1="36.5" x2="19.6" y2="49.8"/><line x1="18.9" y1="32.9" x2="7.6" y2="41.1"/><line x1="17.0" y1="27.0" x2="3.0" y2="27.0"/><line x1="18.9" y1="21.1" x2="7.6" y2="12.9"/><line x1="23.9" y1="17.5" x2="19.6" y2="4.2"/><line x1="30.1" y1="17.5" x2="34.4" y2="4.2"/><line x1="35.1" y1="21.1" x2="46.4" y2="12.9"/></svg><svg class="fwb b" viewBox="0 0 54 54"><line x1="36.0" y1="27.0" x2="49.0" y2="27.0"/><line x1="33.4" y1="33.4" x2="42.6" y2="42.6"/><line x1="27.0" y1="36.0" x2="27.0" y2="49.0"/><line x1="20.6" y1="33.4" x2="11.4" y2="42.6"/><line x1="18.0" y1="27.0" x2="5.0" y2="27.0"/><line x1="20.6" y1="20.6" x2="11.4" y2="11.4"/><line x1="27.0" y1="18.0" x2="27.0" y2="5.0"/><line x1="33.4" y1="20.6" x2="42.6" y2="11.4"/></svg><svg class="fwb c" viewBox="0 0 54 54"><line x1="35.0" y1="27.0" x2="47.0" y2="27.0"/><line x1="32.7" y1="32.7" x2="41.1" y2="41.1"/><line x1="27.0" y1="35.0" x2="27.0" y2="47.0"/><line x1="21.3" y1="32.7" x2="12.9" y2="41.1"/><line x1="19.0" y1="27.0" x2="7.0" y2="27.0"/><line x1="21.3" y1="21.3" x2="12.9" y2="12.9"/><line x1="27.0" y1="19.0" x2="27.0" y2="7.0"/><line x1="32.7" y1="21.3" x2="41.1" y2="12.9"/></svg></div>
   <svg class="bunting" viewBox="0 0 460 40" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 4 Q115 22 230 4 Q345 22 460 4" fill="none" stroke="#f3a3c0" stroke-width="1.5"/>
     <g id="flags"></g>
@@ -124,12 +122,14 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .msg.soft{color:#8a4356}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#7a3a57;cursor:pointer;margin-top:4px}
 .chk input{width:22px;height:22px;accent-color:var(--red);flex:none;margin:0}
+#s-phone .title{margin-top:48px!important}
+#s-phone #phoneForm{margin-top:14px;padding:20px 18px 20px}
+#s-phone #phoneForm p{margin-bottom:12px}
 </style>
 
 <!-- 2. Phone -->
 <section class="screen" id="s-phone">
-  <div style="margin-top:44px" class="chip">Bước 1/2 · Đăng ký</div>
-  <h1 class="title display" style="font-size:clamp(30px,8.6vw,40px)"><span class="t1">Giải đố cùng</span><span class="t2">Hanabi</span></h1>
+  <h1 class="title display" style="margin-top:44px;font-size:clamp(30px,8.6vw,40px)"><span class="t1">Giải đố cùng</span><span class="t2">Hanabi</span></h1>
   <form class="card" id="phoneForm" novalidate>
     <h2>Nhập số điện thoại</h2>
     <p>Mỗi số điện thoại được chơi 1 lần. Số này dùng để xác nhận khi bạn nhận quà.</p>
@@ -138,10 +138,13 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
     <div class="msg" id="phoneMsg" role="alert"></div>
     <label class="chk"><input type="checkbox" id="agree"> <span>Tôi đồng ý để Inochi lưu số điện thoại cho chương trình và gửi thông tin ưu đãi.</span></label>
   </form>
-  <button class="btn" id="phoneBtn" form="phoneForm" type="submit" disabled>Bắt đầu chơi <i>➜</i></button>
+  <button class="btn" id="phoneBtn" form="phoneForm" type="submit" disabled>Bắt đầu câu hỏi <i>➜</i></button>
 </section>
 
 <style>
+#s-start .btn{margin-top:26px;margin-bottom:auto}
+#s-phone #phoneBtn{margin-top:14px;margin-bottom:auto}
+#s-staff #gateBtn{margin-bottom:0}
 .qhead{display:flex;gap:6px;justify-content:center;margin-top:44px}
 .dot{width:26px;height:8px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--pink2);transition:background .3s}
 .dot.done{background:var(--red);box-shadow:none}
@@ -149,16 +152,17 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .qno{margin-top:44px}
 .qtitle{margin:8px 0 0;font-size:clamp(32px,9vw,40px)}
 .badge{display:inline-block;margin-top:-4px;background:linear-gradient(180deg,#ffc0d4,#ff8db0);color:#fff;font:800 18px/1 "Ino Display",system-ui,sans-serif;padding:7px 20px 5px;border-radius:8px;box-shadow:0 3px 0 #e6648e;-webkit-text-stroke:0}
-.qbox{width:100%;margin-top:14px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 4px 0 var(--pink2);font-weight:700;font-size:19px;line-height:1.35;color:var(--red2)}
+.qbox{width:100%;margin-top:14px;background:#fff;border-radius:22px;padding:16px;box-shadow:inset 0 0 0 2px var(--pink2);font-weight:700;font-size:19px;line-height:1.35;color:var(--red2)}
 .opts{width:100%;display:grid;gap:10px;margin-top:14px}
-.opt{display:flex;align-items:center;gap:10px;min-height:54px;width:100%;text-align:left;border:2px solid #fff;border-radius:999px;background:rgba(255,255,255,.9);color:var(--red2);font-weight:600;font-size:16px;padding:8px 14px 8px 18px;cursor:pointer;box-shadow:0 3px 0 var(--pink2);transition:transform .1s,background .2s,color .2s}
+.opt{display:flex;align-items:center;gap:10px;min-height:54px;width:100%;text-align:left;border:2px solid var(--pink2);border-radius:999px;background:#fff;color:var(--red2);font-weight:600;font-size:16px;padding:8px 14px 8px 18px;cursor:pointer;box-shadow:none;transition:transform .1s,background .2s,color .2s}
+.opt:active{transform:scale(.99)}
 .opt:focus-visible{outline:3px solid var(--blue)}
 .opt b{font-weight:800}
 .opt span{flex:1}
 .opt .tick{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:15px;opacity:0}
-.opt.right{background:linear-gradient(180deg,#f2425f,var(--red2));color:#fff;border-color:#ff99b2}
+.opt.right{background:var(--red);color:#fff;border-color:var(--red)}
 .opt.right .tick{opacity:1;background:#fff;color:var(--red)}
-.opt.wrong{background:#ececf1;color:#8a8a99;box-shadow:0 3px 0 #d4d4dc;animation:shake .35s}
+.opt.wrong{background:#ececf1;color:#8a8a99;border-color:#d4d4dc;box-shadow:none;animation:shake .35s}
 .opt.wrong .tick{opacity:1;background:#8a8a99;color:#fff}
 .opt[disabled]{cursor:default}
 .opt.wait{opacity:.65;pointer-events:none}
@@ -196,9 +200,9 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .winline{margin:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:1px;font-family:"Ino Display",system-ui,sans-serif;text-transform:none!important;line-height:1.18;position:relative;z-index:2}
 @keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .winline span{animation:riseIn .5s cubic-bezier(.2,.9,.3,1.4) both}
-.winline .l1,.winline .l3{font-size:clamp(14px,3.8vw,16px);font-weight:600;color:var(--ink)}
-.winline .l2{font-size:clamp(25px,6.8vw,31px);font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.01em;margin:1px 0}
-.winline .l1{animation-delay:.05s}.winline .l2{animation-delay:.18s}.winline .l3{animation-delay:.32s}
+.winline .l1{font-size:clamp(15px,4vw,17px);font-weight:600;color:var(--ink)}
+.winline .l2{font-size:clamp(27px,7.4vw,33px);font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.01em;margin:3px 0 0}
+.winline .l1{animation-delay:.05s}.winline .l2{animation-delay:.18s}
 .winsub{margin-top:9px;font-size:14px;color:#8a4356}
 .code{font:800 34px/1 "Ino Display",system-ui,sans-serif;letter-spacing:3px;color:var(--navy);margin-top:6px}
 .meta{display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:2px dashed var(--pink);font-size:13px;color:#8a4356;text-align:left}
@@ -214,8 +218,7 @@ canvas#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:
 
 <!-- 4. Congrats -->
 <section class="screen" id="s-win">
-  <h1 class="title display" style="margin-top:52px;font-size:clamp(27px,7.4vw,34px)"><span class="t1">Chúc mừng</span><span class="t2">bạn</span></h1>
-  <div class="pass" id="pass">
+  <div class="pass" id="pass" style="margin-top:64px">
     <svg class="gift" viewBox="0 0 120 120" aria-hidden="true">
       <g class="spark" fill="#fdd35a"><path d="M16 26l2.6 6.4 6.4 2.6-6.4 2.6L16 44l-2.6-6.4L7 35l6.4-2.6z"/></g>
       <g class="spark" fill="#58c0f8"><path d="M104 30l2.2 5.4 5.4 2.2-5.4 2.2L104 45l-2.2-5.2-5.4-2.2 5.4-2.2z"/></g>
@@ -240,7 +243,7 @@ canvas#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:
     </div>
     <div class="claimed">✓ Nhân viên đã xác nhận trao quà</div>
   </div>
-  <div style="font-weight:600;font-size:14px;margin-top:22px">Cảm ơn bạn đã tham gia trò chơi</div>
+  <div style="font-weight:600;font-size:14px;margin-top:22px;color:var(--red)">Cảm ơn bạn đã tham gia trò chơi</div>
 </section>
 
 <style>
@@ -264,12 +267,17 @@ canvas#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:
 .empty{text-align:center;color:#8a4356;font:400 14px/1.5 "Ino Text",system-ui,sans-serif;padding:18px 0}
 .tag.y{background:#e2f6ea;color:#137a43}.tag.g{background:#eee;color:#666}
 .mode{margin-top:auto;padding-top:16px;font-size:12px;color:#a2556a}
+#s-staff .chip{margin-top:48px!important}
+#s-staff .title{margin:12px 0 0}
+#s-staff #gateForm{margin-top:14px;padding:20px 18px}
+#s-staff #gateForm p{margin-bottom:12px}
+#s-staff #staffBody{margin-top:14px}
 </style>
 
 <!-- 5. Staff -->
 <section class="screen" id="s-staff">
   <div style="margin-top:44px" class="chip">Dành cho nhân viên</div>
-  <h1 class="title display" style="font-size:38px"><span class="t1">Xác nhận</span><span class="t2">quà tặng</span></h1>
+  <h1 class="title display" style="font-size:clamp(30px,8.6vw,40px)"><span class="t1">Xác nhận</span><span class="t2">quà tặng</span></h1>
   <form class="card" id="gateForm" novalidate>
     <h2>Khu vực nhân viên</h2>
     <p id="gateNote">Nhập PIN nhân viên để mở danh sách khách.</p>
@@ -438,7 +446,7 @@ $("nextBtn").addEventListener("click",()=>{
 const WIN_TEXT="Chúc mừng bạn đã nhận được phần quà rực rỡ từ Inochi";
 function winType(){
   const el=$("winline");if(!el)return;
-  el.innerHTML='<span class="l1">Chúc mừng bạn đã nhận được</span><span class="l2">phần quà rực rỡ</span><span class="l3">từ Inochi</span>';
+  el.innerHTML='<span class="l1">Chúc mừng bạn đã nhận được</span><span class="l2">phần quà rực rỡ</span>';
 }
 function showWin(p){
   $("maskPhone").textContent=String(p.phone).slice(0,3)+"•• ••• "+String(p.phone).slice(-3);
