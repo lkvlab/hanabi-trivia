@@ -184,7 +184,7 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 @keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
 .pass h2{margin:0;font:800 22px/1.1 "Ino Display",system-ui,sans-serif;color:var(--red);text-transform:uppercase}
 .pass{position:relative}
-.pass::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:210px;height:210px;background:url("/pattern-dot.webp") center/contain no-repeat;opacity:.22;pointer-events:none;z-index:0}
+.pass::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:200px;height:200px;background:url("/pattern-dot.webp") center/cover no-repeat;opacity:.16;border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 55%,transparent 72%);mask-image:radial-gradient(circle,#000 55%,transparent 72%);pointer-events:none;z-index:0}
 .pass .gift{position:relative;z-index:1;width:112px;height:112px;margin:2px auto 6px;display:block;animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
 .pass .gift .lid{transform-origin:50% 72%;animation:lid 2.6s ease-in-out infinite}
@@ -194,8 +194,9 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .pass .gift .spark:nth-of-type(3){animation-delay:.9s}
 @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
 .winline{margin:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:1px;font-family:"Ino Display",system-ui,sans-serif;text-transform:none!important;line-height:1.18;position:relative;z-index:2}
-.winline span{opacity:0;transform:translateY(12px);animation:riseIn .5s cubic-bezier(.2,.9,.3,1.4) forwards}
-.winline .l1,.winline .l3{font-size:clamp(14px,3.8vw,16px);font-weight:600;color:var(--ink);opacity:0}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.winline span{animation:riseIn .5s cubic-bezier(.2,.9,.3,1.4) both}
+.winline .l1,.winline .l3{font-size:clamp(14px,3.8vw,16px);font-weight:600;color:var(--ink)}
 .winline .l2{font-size:clamp(25px,6.8vw,31px);font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.01em;margin:1px 0}
 .winline .l1{animation-delay:.05s}.winline .l2{animation-delay:.18s}.winline .l3{animation-delay:.32s}
 .winsub{margin-top:9px;font-size:14px;color:#8a4356}
