@@ -97,7 +97,7 @@ main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;paddi
   </svg>
   <svg class="deco spark" style="top:150px;right:14px" width="54" height="54" viewBox="-30 -30 60 60" aria-hidden="true"><g stroke="#fda7cf" stroke-width="3" stroke-linecap="round" id="fw1"></g></svg>
   <svg class="deco spark" style="top:300px;left:10px;animation-delay:1.2s" width="44" height="44" viewBox="-30 -30 60 60" aria-hidden="true"><g stroke="#58c0f8" stroke-width="3" stroke-linecap="round" id="fw2"></g></svg>
-  <svg class="deco" style="top:250px;right:-14px" width="58" height="58" viewBox="0 0 40 40" aria-hidden="true"><defs><pattern id="ar" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ff7a9c"/><rect width="4" height="4" fill="#d24760"/><rect x="4" y="4" width="4" height="4" fill="#d24760"/></pattern></defs><circle cx="20" cy="20" r="19" fill="url(#ar)"/></svg>
+  <svg class="deco" style="top:250px;right:-14px" width="58" height="58" viewBox="0 0 40 40" aria-hidden="true"><defs><pattern id="ar" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ff7a9c"/><rect width="4" height="4" fill="#ec1d3e"/><rect x="4" y="4" width="4" height="4" fill="#ec1d3e"/></pattern></defs><circle cx="20" cy="20" r="19" fill="url(#ar)"/></svg>
 
   <main>
 
@@ -183,7 +183,9 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .pass::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.3) 50%,transparent 65%);background-size:250% 100%;animation:shine 3.2s linear infinite;pointer-events:none;z-index:1}
 @keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
 .pass h2{margin:0;font:800 22px/1.1 "Ino Display",system-ui,sans-serif;color:var(--red);text-transform:uppercase}
-.pass .gift{width:112px;height:112px;margin:2px auto 6px;display:block;animation:bob 2.6s ease-in-out infinite}
+.pass{position:relative}
+.pass::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:210px;height:210px;background:url("/pattern-dot.webp") center/contain no-repeat;opacity:.22;pointer-events:none;z-index:0}
+.pass .gift{position:relative;z-index:1;width:112px;height:112px;margin:2px auto 6px;display:block;animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
 .pass .gift .lid{transform-origin:50% 72%;animation:lid 2.6s ease-in-out infinite}
 @keyframes lid{0%,100%{transform:translateY(0) rotate(0)}48%{transform:translateY(-5px) rotate(-6deg)}}
@@ -191,12 +193,11 @@ label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .pass .gift .spark:nth-of-type(2){animation-delay:.45s}
 .pass .gift .spark:nth-of-type(3){animation-delay:.9s}
 @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
-.winline{margin:4px 0 0;font:800 clamp(20px,5.2vw,25px)/1.3 "Ino Display",system-ui,sans-serif;color:var(--red2);text-transform:none!important;letter-spacing:.2px;position:relative;z-index:2}
-.winline span{display:inline-block;opacity:0;transform:translateY(12px);animation:riseIn .5s cubic-bezier(.2,.9,.3,1.4) forwards}
-.winline .hl{position:relative;color:var(--navy);white-space:nowrap}
-.winline .hl::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:6px;border-radius:6px;background:var(--pink2);opacity:.6;z-index:-1;transform:scaleX(0);transform-origin:left;animation:swipe .55s ease .9s forwards}
-@keyframes riseIn{to{opacity:1;transform:none}}
-@keyframes swipe{to{transform:scaleX(1)}}
+.winline{margin:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:1px;font-family:"Ino Display",system-ui,sans-serif;text-transform:none!important;line-height:1.18;position:relative;z-index:2}
+.winline span{opacity:0;transform:translateY(12px);animation:riseIn .5s cubic-bezier(.2,.9,.3,1.4) forwards}
+.winline .l1,.winline .l3{font-size:clamp(14px,3.8vw,16px);font-weight:600;color:var(--ink);opacity:0}
+.winline .l2{font-size:clamp(25px,6.8vw,31px);font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.01em;margin:1px 0}
+.winline .l1{animation-delay:.05s}.winline .l2{animation-delay:.18s}.winline .l3{animation-delay:.32s}
 .winsub{margin-top:9px;font-size:14px;color:#8a4356}
 .code{font:800 34px/1 "Ino Display",system-ui,sans-serif;letter-spacing:3px;color:var(--navy);margin-top:6px}
 .meta{display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:2px dashed var(--pink);font-size:13px;color:#8a4356;text-align:left}
@@ -218,15 +219,15 @@ canvas#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:
       <g class="spark" fill="#fdd35a"><path d="M16 26l2.6 6.4 6.4 2.6-6.4 2.6L16 44l-2.6-6.4L7 35l6.4-2.6z"/></g>
       <g class="spark" fill="#58c0f8"><path d="M104 30l2.2 5.4 5.4 2.2-5.4 2.2L104 45l-2.2-5.2-5.4-2.2 5.4-2.2z"/></g>
       <g class="spark" fill="#fda7cf"><path d="M100 76l1.9 4.6 4.6 1.9-4.6 1.9L100 89l-1.9-4.6-4.6-1.9 4.6-1.9z"/></g>
-      <rect x="24" y="56" width="72" height="48" rx="8" fill="#d24760"/>
-      <rect x="24" y="56" width="72" height="48" rx="8" fill="none" stroke="#b02744" stroke-width="3"/>
+      <rect x="24" y="56" width="72" height="48" rx="8" fill="#ec1d3e"/>
+      <rect x="24" y="56" width="72" height="48" rx="8" fill="none" stroke="#c0162f" stroke-width="3"/>
       <rect x="52" y="56" width="16" height="48" fill="#fdeec7"/>
       <g class="lid">
-        <rect x="18" y="40" width="84" height="20" rx="7" fill="#f2425f" stroke="#b02744" stroke-width="3"/>
+        <rect x="18" y="40" width="84" height="20" rx="7" fill="#f2425f" stroke="#c0162f" stroke-width="3"/>
         <rect x="52" y="40" width="16" height="20" fill="#fdeec7"/>
         <path d="M60 40c-10-2-18-8-16-15 2-6 11-5 14 1 2 4 2 9 2 14z" fill="#58c0f8" stroke="#2f9fe0" stroke-width="2.5"/>
         <path d="M60 40c10-2 18-8 16-15-2-6-11-5-14 1-2 4-2 9-2 14z" fill="#58c0f8" stroke="#2f9fe0" stroke-width="2.5"/>
-        <circle cx="60" cy="38" r="5" fill="#fdeec7" stroke="#b02744" stroke-width="2.5"/>
+        <circle cx="60" cy="38" r="5" fill="#fdeec7" stroke="#c0162f" stroke-width="2.5"/>
       </g>
     </svg>
     <h2 class="winline" id="winline"></h2>
@@ -436,11 +437,7 @@ $("nextBtn").addEventListener("click",()=>{
 const WIN_TEXT="Chúc mừng bạn đã nhận được phần quà rực rỡ từ Inochi";
 function winType(){
   const el=$("winline");if(!el)return;
-  const words=WIN_TEXT.split(" ");
-  el.innerHTML=words.map((w,i)=>{
-    const hl=(i>=6&&i<=9);
-    return `<span${hl?' class="hl"':''} style="animation-delay:${(i*0.055).toFixed(3)}s">${esc(w)}</span>`;
-  }).join(" ");
+  el.innerHTML='<span class="l1">Chúc mừng bạn đã nhận được</span><span class="l2">phần quà rực rỡ</span><span class="l3">từ Inochi</span>';
 }
 function showWin(p){
   $("maskPhone").textContent=String(p.phone).slice(0,3)+"•• ••• "+String(p.phone).slice(-3);
@@ -508,7 +505,7 @@ function confetti(){
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   const cv=$("confetti"),r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;
   cv.width=r.width*dpr;cv.height=r.height*dpr;const c=cv.getContext("2d");c.scale(dpr,dpr);
-  const pc=["#d24760","#58c0f8","#fdcbe3","#fdd35a","#c5cbfd","#fda7cf"];
+  const pc=["#ec1d3e","#58c0f8","#fdcbe3","#fdd35a","#c5cbfd","#fda7cf"];
   const P=Array.from({length:140},()=>({x:r.width/2+(Math.random()-.5)*60,y:r.height*.3,vx:(Math.random()-.5)*11,vy:-Math.random()*12-4,s:5+Math.random()*6,rot:Math.random()*6,vr:(Math.random()-.5)*.3,col:pc[Math.floor(Math.random()*pc.length)]}));
   let f=0;
   (function step(){
