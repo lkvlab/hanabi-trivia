@@ -35,12 +35,24 @@ button,input{font:inherit}
 <style>
 .app{position:relative;max-width:460px;min-height:100dvh;margin:0 auto;background:radial-gradient(120% 60% at 50% 0%,#fdf8ea 0%,#fcf5e6 52%,#f7ead2 100%);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 60px rgba(178,39,68,.12)}
 header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:12px 16px 0}
-.icon{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--navy);cursor:pointer;border-radius:12px}
+.icon{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--red);cursor:pointer;border-radius:12px}
 .icon:focus-visible{outline:3px solid var(--blue)}
 .logo{display:block;height:34px;width:auto}
 .bunting{position:absolute;top:56px;left:0;right:0;height:40px;z-index:1;pointer-events:none}
-.app::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:0;pointer-events:none;background:url("/pattern-band.webp") bottom center/cover no-repeat;opacity:.5;-webkit-mask-image:linear-gradient(180deg,transparent,#000 55%);mask-image:linear-gradient(180deg,transparent,#000 55%)}
-.app::before{content:"";position:absolute;right:-70px;bottom:120px;width:220px;height:220px;z-index:0;pointer-events:none;background:url("/pattern-dot.webp") center/contain no-repeat;opacity:.35;border-radius:50%}
+.app::after{content:"";position:absolute;left:0;right:0;bottom:0;height:170px;z-index:0;pointer-events:none;background:url("/pattern-band.webp") bottom center/cover no-repeat;opacity:.62;-webkit-mask-image:linear-gradient(180deg,transparent,#000 55%);mask-image:linear-gradient(180deg,transparent,#000 55%)}
+.deco2 .rib{position:absolute;left:0;right:0;bottom:120px;height:44px;background:url("/pattern-ribbon.webp") center/auto 100% repeat-x;opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.deco2 .fwb{position:absolute;width:54px;height:54px;fill:none;stroke-width:2.4;stroke-linecap:round;opacity:.75}
+.deco2 .fwb.a{left:14px;bottom:196px;stroke:var(--red)}
+.deco2 .fwb.b{right:16px;bottom:232px;stroke:var(--blue)}
+.deco2 .fwb.c{left:52%;bottom:258px;width:38px;height:38px;stroke:var(--pink2)}
+.deco2 .lz{position:absolute;width:30px;height:16px;border-radius:999px;opacity:.5}
+.deco2 .lz.x1{left:26px;bottom:258px;background:var(--lav);transform:rotate(-18deg)}
+.deco2 .lz.x2{right:40px;bottom:190px;background:var(--pink2);transform:rotate(14deg)}
+.deco2 .lz.x3{left:30%;bottom:176px;background:var(--blue);transform:rotate(-8deg)}
+.deco2{position:absolute;left:0;right:0;bottom:0;height:320px;z-index:0;pointer-events:none}
+.deco2::before{content:"";position:absolute;left:-58px;bottom:150px;width:185px;height:185px;background:url("/pattern-dot.webp") center/contain no-repeat;opacity:.32;border-radius:50%}
+.deco2::after{content:"";position:absolute;left:0;right:0;bottom:150px;height:70px;opacity:.6;background:radial-gradient(circle at 14% 38%,var(--pink2) 0 5px,transparent 6px),radial-gradient(circle at 31% 78%,var(--blue) 0 4px,transparent 5px),radial-gradient(circle at 49% 26%,var(--lav) 0 6px,transparent 7px),radial-gradient(circle at 67% 68%,var(--pink2) 0 4px,transparent 5px),radial-gradient(circle at 83% 34%,var(--blue) 0 5px,transparent 6px),radial-gradient(circle at 94% 72%,var(--lav) 0 4px,transparent 5px)}
+.app::before{content:"";position:absolute;right:-70px;bottom:170px;width:220px;height:220px;z-index:0;pointer-events:none;background:url("/pattern-dot.webp") center/contain no-repeat;opacity:.35;border-radius:50%}
 .deco{position:absolute;pointer-events:none;z-index:1}
 .spark{animation:pop 2.6s ease-in-out infinite}
 @keyframes pop{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.08);opacity:1}}
@@ -75,6 +87,7 @@ main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;paddi
     <span class="icon" aria-hidden="true"></span>
   </header>
 
+  <div class="deco2" aria-hidden="true"><span class="rib"></span><i class="lz x1"></i><i class="lz x2"></i><i class="lz x3"></i><svg class="fwb a" viewBox="0 0 54 54"><line x1="37.0" y1="27.0" x2="51.0" y2="27.0"/><line x1="35.1" y1="32.9" x2="46.4" y2="41.1"/><line x1="30.1" y1="36.5" x2="34.4" y2="49.8"/><line x1="23.9" y1="36.5" x2="19.6" y2="49.8"/><line x1="18.9" y1="32.9" x2="7.6" y2="41.1"/><line x1="17.0" y1="27.0" x2="3.0" y2="27.0"/><line x1="18.9" y1="21.1" x2="7.6" y2="12.9"/><line x1="23.9" y1="17.5" x2="19.6" y2="4.2"/><line x1="30.1" y1="17.5" x2="34.4" y2="4.2"/><line x1="35.1" y1="21.1" x2="46.4" y2="12.9"/></svg><svg class="fwb b" viewBox="0 0 54 54"><line x1="36.0" y1="27.0" x2="49.0" y2="27.0"/><line x1="33.4" y1="33.4" x2="42.6" y2="42.6"/><line x1="27.0" y1="36.0" x2="27.0" y2="49.0"/><line x1="20.6" y1="33.4" x2="11.4" y2="42.6"/><line x1="18.0" y1="27.0" x2="5.0" y2="27.0"/><line x1="20.6" y1="20.6" x2="11.4" y2="11.4"/><line x1="27.0" y1="18.0" x2="27.0" y2="5.0"/><line x1="33.4" y1="20.6" x2="42.6" y2="11.4"/></svg><svg class="fwb c" viewBox="0 0 54 54"><line x1="35.0" y1="27.0" x2="47.0" y2="27.0"/><line x1="32.7" y1="32.7" x2="41.1" y2="41.1"/><line x1="27.0" y1="35.0" x2="27.0" y2="47.0"/><line x1="21.3" y1="32.7" x2="12.9" y2="41.1"/><line x1="19.0" y1="27.0" x2="7.0" y2="27.0"/><line x1="21.3" y1="21.3" x2="12.9" y2="12.9"/><line x1="27.0" y1="19.0" x2="27.0" y2="7.0"/><line x1="32.7" y1="21.3" x2="41.1" y2="12.9"/></svg></div>
   <svg class="bunting" viewBox="0 0 460 40" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 4 Q115 22 230 4 Q345 22 460 4" fill="none" stroke="#f3a3c0" stroke-width="1.5"/>
     <g id="flags"></g>
